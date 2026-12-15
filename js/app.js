@@ -153,9 +153,9 @@ function renderResets(now) {
 function renderQuick(items, now) {
   const { live, endingSoon, comingUp } = bucket(items, now);
   $('#count-live').textContent = live.length ? `(${live.length})` : '';
-  fillList($('#list-live'), live, (i) => `ends in ${humanDuration(i.endMs - now)}`, 'Nothing live with these filters.');
-  fillList($('#list-ending'), endingSoon, (i) => `ends in ${humanDuration(i.endMs - now)}`, 'Nothing ending in the next 3 days.');
-  fillList($('#list-coming'), comingUp, (i) => `starts in ${humanDuration(i.startMs - now)}`, 'Nothing new in the next 7 days.');
+  fillList($('#list-live'), live, (i) => `${humanDuration(i.endMs - now)}<small>left</small>`, 'Nothing live with these filters.');
+  fillList($('#list-ending'), endingSoon, (i) => `${humanDuration(i.endMs - now)}<small>left</small>`, 'Nothing ending in the next 3 days.');
+  fillList($('#list-coming'), comingUp, (i) => `<small>in</small>${humanDuration(i.startMs - now)}`, 'Nothing new in the next 7 days.');
 }
 
 function fillList(ul, items, when, emptyText) {
@@ -172,8 +172,10 @@ function fillList(ul, items, when, emptyText) {
     li.className = `card game-${it.game} cat-${it.category} ${it.status}`;
     li.tabIndex = 0;
     li.innerHTML = `
-      <div class="card-top"><span class="tag">${GAME_LABEL[it.game]}</span><span class="cat">${CAT_LABEL[it.category]}</span>${it.status === 'estimated' ? '<span class="est">est.</span>' : ''}</div>
-      <div class="card-title"></div>
+      <div class="card-main">
+        <div class="card-top"><span class="tag">${GAME_LABEL[it.game]}</span><span class="cat">${CAT_LABEL[it.category]}</span>${it.status === 'estimated' ? '<span class="est">estimated</span>' : ''}</div>
+        <div class="card-title"></div>
+      </div>
       <div class="card-when">${when(it)}</div>`;
     li.querySelector('.card-title').textContent = displayTitle(it);
     li.addEventListener('click', () => showDetails(it));
