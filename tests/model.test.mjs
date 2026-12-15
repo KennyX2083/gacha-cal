@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve, offsetMinutes, humanDuration } from '../js/time.js';
-import { expandRecurring, buildItems, bucket } from '../js/model.js';
+import { expandRecurring, buildItems, bucket, projectPatches } from '../js/model.js';
 
 const load = (g) => JSON.parse(readFileSync(new URL(`../data/${g}.json`, import.meta.url)));
 
@@ -88,4 +88,38 @@ test('every event in both files resolves with start before end', () => {
       }
     }
   }
+});
+
+test('Stygian Onslaught gets one window per patch, matching announced dates', () => {
+  const data = load('genshin');
+  const items = buildItems(data, 'asia', Date.parse('2026-11-01T00:00Z'), Date.parse('2027-04-01T00:00Z'));
+  const sto = items.filter((i) => i.title === 'Stygian Onslaught').sort((a, b) => a.startMs - b.startMs);
+  const fmt = (ms) => new Date(ms + 8 * 3600e3).toISOString().slice(0, 16);
+  // 7.2 comes from the explicit (confirmed) override, 7.3+ from the rule.
+  assert.equal(sto[0].id, 'gi-stygian-onslaught-7.2');
+  assert.equal(sto[0].status, 'confirmed');
+  const s73 = sto.find((i) => i.id === 'gi-stygian-onslaught-7.3');
+  assert.equal(fmt(s73.startMs), '2026-12-23T10:00');
+  assert.equal(fmt(s73.endMs), '2027-01-26T03:59');
+  // Projected 7.4 exists so the calendar doesn't run dry.
+  assert.ok(sto.some((i) => i.id === 'gi-stygian-onslaught-7.4'));
+});
+
+test('Endstate Matrix ends at a fixed UTC+8 time on every server', () => {
+  const data = load('wuwa');
+  const from = Date.parse('2026-12-01T00:00Z');
+  const to = Date.parse('2027-03-01T00:00Z');
+  const na = buildItems(data, 'america', from, to).find((i) => i.id === 'ww-endstate-matrix-4.0');
+  const asia = buildItems(data, 'asia', from, to).find((i) => i.id === 'ww-endstate-matrix-4.0');
+  assert.equal(na.endMs, asia.endMs);
+  assert.notEqual(na.startMs, asia.startMs);
+  assert.equal(new Date(asia.startMs).toISOString(), '2026-12-28T20:00:00.000Z'); // Dec 29 04:00 UTC+8
+});
+
+test('projected patches continue the version sequence', () => {
+  const patches = projectPatches(load('wuwa'), Date.parse('2027-04-01T00:00Z'));
+  const last = patches[patches.length - 1];
+  assert.equal(patches[2].version, '4.1');
+  assert.equal(patches[2].start, '2027-02-02T11:00+08:00');
+  assert.equal(last.status, 'estimated');
 });

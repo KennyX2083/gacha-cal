@@ -25,6 +25,7 @@
     }
   ],
   "patchLengthDays": 42,
+  "maintenanceHours": 5,
   "patches": [
     {
       "version": "7.2",
@@ -68,6 +69,26 @@
       "basis": "server_local",
       "status": "confirmed",
       "source": "https://hoyobuild.com/en/genshin/tools/timers"
+    },
+    {
+      "id": "gi-stygian-onslaught",
+      "title": "Stygian Onslaught",
+      "category": "endgame",
+      "schedule": {
+        "type": "patch",
+        "start": {
+          "days": 7,
+          "time": "10:00"
+        },
+        "end": {
+          "days": -1,
+          "time": "03:59"
+        }
+      },
+      "basis": "server_local",
+      "status": "estimated",
+      "source": "https://www.hoyolab.com/official/2/notices",
+      "notes": "One window per version: opens about a week after the update (10:00 server time) and closes at 03:59 the day before the next update. Matches 7.2 and the announced 7.3 dates. There's a gap of about a week with no Stygian Onslaught open."
     }
   ],
   "events": [
@@ -234,7 +255,7 @@
       "source": "https://www.hoyolab.com/article/47495002"
     },
     {
-      "id": "gi-7.2-stygian-onslaught",
+      "id": "gi-stygian-onslaught-7.2",
       "title": "Stygian Onslaught",
       "category": "endgame",
       "version": "7.2",
@@ -398,19 +419,6 @@
       "endBasis": "server_local",
       "status": "estimated",
       "source": "https://fandomwire.com/genshin-impact-all-events-for-version-7-3-confirmed/"
-    },
-    {
-      "id": "gi-7.3-stygian-onslaught",
-      "title": "Stygian Onslaught",
-      "category": "endgame",
-      "version": "7.3",
-      "start": "2026-12-23T10:00",
-      "startBasis": "server_local",
-      "end": "2027-01-26T03:59",
-      "endBasis": "server_local",
-      "status": "estimated",
-      "source": "https://fandomwire.com/genshin-impact-all-events-for-version-7-3-confirmed/",
-      "notes": "Dates announced; times follow the previous cycle (opens 10:00, closes 03:59 server time). There's a gap between Dec 15 and Dec 23 with no Stygian Onslaught open."
     }
   ]
 }

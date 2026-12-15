@@ -196,7 +196,7 @@ function renderTimeline(items, now) {
 
     // Patch row
     const patchRow = row();
-    for (const p of buildPatches(state.data[g])) {
+    for (const p of buildPatches(state.data[g], to)) {
       if (p.endMs < from || p.startMs > to) continue;
       const bar = makeBar(p, x, width, `game-${g} patch ${p.status}`, `Version ${p.version}`);
       bar.removeAttribute('role');
