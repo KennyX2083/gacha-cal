@@ -1,4 +1,4 @@
-# Gacha Calendar
+# Pigeon Impact
 
 One calendar for **Genshin Impact** and **Wuthering Waves**: character and weapon banners, limited events, and endgame cycles (Spiral Abyss, Imaginarium Theater, Stygian Onslaught, Whimpering Wastes, Endstate Matrix). Pick your server per game and every time is shown in your own timezone.
 
