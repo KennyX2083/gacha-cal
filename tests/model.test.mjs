@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve, offsetMinutes, humanDuration } from '../js/time.js';
-import { expandRecurring, buildItems, bucket, projectPatches } from '../js/model.js';
+import { expandRecurring, buildItems, bucket, projectPatches, nextDailyReset } from '../js/model.js';
+import { toIcs } from '../js/ics.js';
 
 const load = (g) => JSON.parse(readFileSync(new URL(`../data/${g}.json`, import.meta.url)));
 
@@ -122,4 +123,21 @@ test('projected patches continue the version sequence', () => {
   assert.equal(patches[2].version, '4.1');
   assert.equal(patches[2].start, '2027-02-02T11:00+08:00');
   assert.equal(last.status, 'estimated');
+});
+
+test('nextDailyReset is the next 04:00 server time', () => {
+  const now = Date.parse('2026-12-15T22:00Z'); // 17:00 in UTC-5, 06:00 next day in UTC+8
+  assert.equal(new Date(nextDailyReset('-05:00', now)).toISOString(), '2026-12-16T09:00:00.000Z');
+  assert.equal(new Date(nextDailyReset('+08:00', now)).toISOString(), '2026-12-16T20:00:00.000Z');
+});
+
+test('toIcs writes UTC times and escapes text', () => {
+  const ics = toIcs({
+    id: 'x', title: 'A, B; C', startMs: Date.parse('2026-12-16T03:00Z'), endMs: Date.parse('2027-01-05T23:59Z'),
+    status: 'estimated', source: 'https://example.com',
+  }, 'Genshin Impact (Asia server)', Date.parse('2026-12-15T00:00Z'));
+  assert.match(ics, /DTSTART:20261216T030000Z/);
+  assert.match(ics, /DTEND:20270105T235900Z/);
+  assert.ok(ics.includes('SUMMARY:A\\, B\\; C'));
+  assert.match(ics, /Dates are estimated\./);
 });

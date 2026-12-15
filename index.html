@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gacha Calendar: Genshin + Wuthering Waves</title>
   <meta name="description" content="Banners, events and endgame resets for Genshin Impact and Wuthering Waves, in your local time.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -13,6 +14,7 @@
       <h1>Gacha Calendar</h1>
       <p class="sub">Genshin Impact + Wuthering Waves · times shown in <strong id="tz">your timezone</strong></p>
     </div>
+    <div id="resets" class="resets" aria-live="polite"></div>
   </header>
 
   <section class="controls" aria-label="Filters">
@@ -27,6 +29,7 @@
       <label class="chip cat-weapon-banner"><input type="checkbox" name="cat" value="weapon-banner" checked> Weapon banners</label>
       <label class="chip cat-event"><input type="checkbox" name="cat" value="event" checked> Events</label>
       <label class="chip cat-endgame"><input type="checkbox" name="cat" value="endgame" checked> Endgame</label>
+      <label class="chip est-chip"><input type="checkbox" id="show-estimated" checked> Show estimated</label>
     </fieldset>
     <fieldset class="group">
       <legend>Servers</legend>

@@ -1,4 +1,5 @@
-import { buildItems, buildPatches, bucket } from './model.js';
+import { buildItems, buildPatches, bucket, nextDailyReset } from './model.js';
+import { toIcs } from './ics.js';
 import {
   DAY, formatDateTime, formatDay, humanDuration, startOfLocalDay, viewerTimeZone,
 } from './time.js';
@@ -27,6 +28,7 @@ const state = {
   games: new Set(GAMES),
   cats: new Set(Object.keys(CAT_LABEL)),
   servers: {},
+  showEstimated: true,
 };
 
 const $ = (sel) => document.querySelector(sel);
@@ -50,6 +52,7 @@ function loadSettings() {
   try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { /* ignore */ }
   if (Array.isArray(saved.games)) state.games = new Set(saved.games);
   if (Array.isArray(saved.cats)) state.cats = new Set(saved.cats);
+  if (typeof saved.showEstimated === 'boolean') state.showEstimated = saved.showEstimated;
   for (const g of GAMES) {
     const valid = state.data[g].servers.map((s) => s.id);
     const wanted = saved.servers?.[g];
@@ -60,6 +63,7 @@ function loadSettings() {
 function saveSettings() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     games: [...state.games], cats: [...state.cats], servers: state.servers,
+    showEstimated: state.showEstimated,
   }));
 }
 
@@ -84,6 +88,13 @@ function setupControls() {
       render();
     });
   }
+  const est = $('#show-estimated');
+  est.checked = state.showEstimated;
+  est.addEventListener('change', () => {
+    state.showEstimated = est.checked;
+    saveSettings();
+    render();
+  });
   $('#jump-today').addEventListener('click', scrollToToday);
 }
 
@@ -103,14 +114,27 @@ function visibleItems(now) {
   return GAMES
     .filter((g) => state.games.has(g))
     .flatMap((g) => buildItems(state.data[g], state.servers[g], from, to))
-    .filter((it) => state.cats.has(it.category));
+    .filter((it) => state.cats.has(it.category))
+    .filter((it) => state.showEstimated || it.status !== 'estimated');
 }
 
 function render() {
   const now = Date.now();
   const items = visibleItems(now);
+  renderResets(now);
   renderQuick(items, now);
   renderTimeline(items, now);
+}
+
+// ---------- Daily reset countdowns ----------
+
+function renderResets(now) {
+  const parts = GAMES.map((g) => {
+    const server = state.data[g].servers.find((s) => s.id === state.servers[g]);
+    const ms = nextDailyReset(server.utcOffset, now);
+    return `<span class="reset game-${g}"><b>${GAME_LABEL[g]}</b> daily reset in ${humanDuration(ms - now)}</span>`;
+  });
+  $('#resets').innerHTML = parts.join('');
 }
 
 // ---------- Quick view ----------
@@ -198,7 +222,7 @@ function renderTimeline(items, now) {
     const patchRow = row();
     for (const p of buildPatches(state.data[g], to)) {
       if (p.endMs < from || p.startMs > to) continue;
-      const bar = makeBar(p, x, width, `game-${g} patch ${p.status}`, `Version ${p.version}`);
+      const bar = makeBar(p, x, width, `game-${g} patch ${p.status}`, `Version ${p.version}${p.projected ? ' (projected)' : ''}`);
       bar.removeAttribute('role');
       bar.tabIndex = -1;
       bar.title = `Version ${p.version}: ${formatDateTime(p.startMs)} – ${formatDateTime(p.endMs)}`;
@@ -222,6 +246,11 @@ function renderTimeline(items, now) {
     }
     for (const r of rows) grid.append(r.el);
   }
+
+  const past = document.createElement('div');
+  past.className = 'past-shade';
+  past.style.width = `${x(now)}px`;
+  grid.append(past);
 
   const nowLine = document.createElement('div');
   nowLine.className = 'now-line';
@@ -251,6 +280,8 @@ function makeBar(it, x, width, cls, text) {
   bar.className = `bar ${cls}`;
   bar.style.left = `${left}px`;
   bar.style.width = `${Math.max(4, right - left)}px`;
+  // Keep the timeline from jumping when a partly hidden bar gets focus on click.
+  bar.addEventListener('mousedown', (e) => e.preventDefault());
   const span = document.createElement('span');
   span.textContent = text;
   bar.append(span);
@@ -286,12 +317,26 @@ function showDetails(it) {
       <dt>Server</dt><dd>${server.label} (UTC${server.utcOffset})</dd>
     </dl>
     <p class="d-notes"></p>
-    ${it.source ? `<p><a class="d-source" target="_blank" rel="noopener">Source</a></p>` : ''}`;
+    <p class="d-actions">
+      ${it.source ? '<a class="d-source" target="_blank" rel="noopener">Source</a>' : ''}
+      <button type="button" class="d-ics">Add to calendar (.ics)</button>
+    </p>`;
   body.querySelector('.d-title').textContent = it.title;
   body.querySelector('.d-featured').textContent = it.featured?.length ? `Featured: ${it.featured.join(', ')}` : '';
   body.querySelector('.d-notes').textContent = it.notes || '';
   if (it.source) body.querySelector('.d-source').href = it.source;
+  body.querySelector('.d-ics').addEventListener('click', () => downloadIcs(it, server));
   $('#details').showModal();
+}
+
+function downloadIcs(it, server) {
+  const ics = toIcs(it, `${state.data[it.game].name} (${server.label} server)`);
+  const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${it.id}.ics`;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 main().catch((err) => {

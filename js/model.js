@@ -179,3 +179,11 @@ export function bucket(items, now, { soonMs = 7 * DAY, endingMs = 3 * DAY } = {}
       .sort((a, b) => a.startMs - b.startMs),
   };
 }
+
+// Both games reset dailies at 04:00 server time.
+export function nextDailyReset(serverOffset, now, time = '04:00') {
+  const local = new Date(now + offsetMinutes(serverOffset) * 60e3).toISOString().slice(0, 10);
+  let ms = resolve(`${local}T${time}`, serverOffset);
+  if (ms <= now) ms += DAY;
+  return ms;
+}

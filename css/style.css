@@ -29,7 +29,10 @@ a { color: #9cc0ff; }
 
 .top {
   padding: 20px 24px 8px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px;
 }
+.resets { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 13px; }
+.reset b { color: var(--g); font-weight: 600; margin-right: 4px; }
 .top h1 { margin: 0; font-size: 22px; letter-spacing: 0.2px; }
 .top .sub { margin: 4px 0 0; color: var(--muted); }
 
@@ -61,6 +64,7 @@ a { color: #9cc0ff; }
 .chip.cat-weapon-banner { --c: var(--weapon-banner); }
 .chip.cat-event { --c: var(--event); }
 .chip.cat-endgame { --c: var(--endgame); }
+.chip.est-chip { --c: #ffcf70; border-style: dashed; }
 
 .select { display: inline-flex; gap: 6px; align-items: center; margin-right: 8px; }
 select {
@@ -173,6 +177,7 @@ main { padding: 16px 24px 8px; }
 }
 .bar.patch.estimated { outline: 1px dashed color-mix(in srgb, var(--g) 50%, transparent); }
 
+.past-shade { position: absolute; top: 34px; bottom: 0; left: 0; background: rgba(0, 0, 0, 0.22); z-index: 1; pointer-events: none; }
 .now-line { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--now); z-index: 3; pointer-events: none; }
 
 /* ---------- Details dialog ---------- */
@@ -197,6 +202,8 @@ dt { color: var(--muted); }
 dd { margin: 0; }
 dd small { color: var(--muted); }
 .d-notes { color: var(--muted); font-size: 13px; }
+.d-actions { display: flex; gap: 14px; align-items: center; }
+.d-ics { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
 
 .error { background: #4a1d1d; padding: 10px; border-radius: 6px; }
 
