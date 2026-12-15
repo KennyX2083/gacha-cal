@@ -2,7 +2,7 @@
 
 One calendar for **Genshin Impact** and **Wuthering Waves**: character and weapon banners, limited events, and endgame cycles (Spiral Abyss, Imaginarium Theater, Stygian Onslaught, Whimpering Wastes, Endstate Matrix). Pick your server per game and every time is shown in your own timezone.
 
-Live site (once Pages is on): https://kennyx2083.github.io/gacha-cal/
+Live site: https://kennyx2083.github.io/pigeon-impact/
 
 - **Quick view:** Live now, Ending soon (≤ 3 days), Coming up (next 7 days)
 - **Timeline:** a scrollable bar chart from two weeks ago to two months out, with day gridlines, version bands, and a "now" line

@@ -18,7 +18,7 @@ OFFSET_RE = re.compile(r"(Z|[+-]\d{2}:\d{2})$")
 LOCAL_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$")
 ABS_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$")
 
-USER_AGENT = "Mozilla/5.0 (compatible; gacha-cal-updater/1.0)"
+USER_AGENT = "Mozilla/5.0 (compatible; pigeon-impact-updater/1.0)"
 
 
 def load(game: str) -> dict:

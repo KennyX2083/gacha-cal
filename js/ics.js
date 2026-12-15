@@ -20,9 +20,9 @@ export function toIcs(it, calendarLabel, now = Date.now()) {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//gacha-cal//EN',
+    'PRODID:-//pigeon-impact//EN',
     'BEGIN:VEVENT',
-    `UID:${it.id}@gacha-cal`,
+    `UID:${it.id}@pigeon-impact`,
     `DTSTAMP:${stamp(now)}`,
     `DTSTART:${stamp(it.startMs)}`,
     `DTEND:${stamp(it.endMs)}`,
