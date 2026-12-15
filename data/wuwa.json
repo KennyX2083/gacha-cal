@@ -3,11 +3,31 @@
   "name": "Wuthering Waves",
   "defaultServer": "america",
   "servers": [
-    { "id": "america", "label": "America", "utcOffset": "-05:00" },
-    { "id": "europe", "label": "Europe", "utcOffset": "+01:00" },
-    { "id": "asia", "label": "Asia", "utcOffset": "+08:00" },
-    { "id": "sea", "label": "SEA", "utcOffset": "+08:00" },
-    { "id": "hmt", "label": "HMT", "utcOffset": "+08:00" }
+    {
+      "id": "america",
+      "label": "America",
+      "utcOffset": "-05:00"
+    },
+    {
+      "id": "europe",
+      "label": "Europe",
+      "utcOffset": "+01:00"
+    },
+    {
+      "id": "asia",
+      "label": "Asia",
+      "utcOffset": "+08:00"
+    },
+    {
+      "id": "sea",
+      "label": "SEA",
+      "utcOffset": "+08:00"
+    },
+    {
+      "id": "hmt",
+      "label": "HMT",
+      "utcOffset": "+08:00"
+    }
   ],
   "patchLengthDays": 42,
   "lastSeenArticleId": 5930,
@@ -33,7 +53,11 @@
       "id": "ww-whimpering-wastes",
       "title": "Whimpering Wastes",
       "category": "endgame",
-      "schedule": { "type": "interval", "anchor": "2026-09-28T04:00", "days": 28 },
+      "schedule": {
+        "type": "interval",
+        "anchor": "2026-09-28T04:00",
+        "days": 28
+      },
       "basis": "server_local",
       "confirmedThrough": "2026-09-28",
       "status": "estimated",
@@ -46,10 +70,14 @@
       "id": "ww-3.8-lily",
       "title": "Bloom of Yesterday's Dreamsoil",
       "category": "character-banner",
-      "featured": ["Lily"],
+      "featured": [
+        "Lily"
+      ],
       "version": "3.8",
-      "start": "2026-11-12T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2026-12-03T09:59", "endBasis": "server_local",
+      "start": "2026-11-12T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2026-12-03T09:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5783"
     },
@@ -57,10 +85,15 @@
       "id": "ww-3.8-p1-reruns",
       "title": "3.8 Phase I rerun banners",
       "category": "character-banner",
-      "featured": ["Sigrika", "Qiuyuan"],
+      "featured": [
+        "Sigrika",
+        "Qiuyuan"
+      ],
       "version": "3.8",
-      "start": "2026-11-12T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2026-12-03T09:59", "endBasis": "server_local",
+      "start": "2026-11-12T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2026-12-03T09:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://genshin-builds.com/en/wuthering-waves/blog/wuwa-3-8-release-date-banner-schedule",
       "notes": "Rerun lineup from third-party coverage."
@@ -69,10 +102,14 @@
       "id": "ww-3.8-lullaby",
       "title": "Lullaby",
       "category": "weapon-banner",
-      "featured": ["Lullaby"],
+      "featured": [
+        "Lullaby"
+      ],
       "version": "3.8",
-      "start": "2026-11-12T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2026-12-03T09:59", "endBasis": "server_local",
+      "start": "2026-11-12T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2026-12-03T09:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5783"
     },
@@ -80,10 +117,14 @@
       "id": "ww-art5830-voices-on-azure-feathers",
       "title": "Voices on Azure Feathers",
       "category": "character-banner",
-      "featured": ["Yangyang: Xuanling"],
+      "featured": [
+        "Yangyang: Xuanling"
+      ],
       "version": "3.8",
-      "start": "2026-12-03T10:00", "startBasis": "server_local",
-      "end": "2026-12-21T11:59", "endBasis": "server_local",
+      "start": "2026-12-03T10:00",
+      "startBasis": "server_local",
+      "end": "2026-12-21T11:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5830"
     },
@@ -91,10 +132,14 @@
       "id": "ww-art5830-azure-oath",
       "title": "Azure Oath",
       "category": "weapon-banner",
-      "featured": ["Azure Oath"],
+      "featured": [
+        "Azure Oath"
+      ],
       "version": "3.8",
-      "start": "2026-12-03T10:00", "startBasis": "server_local",
-      "end": "2026-12-21T11:59", "endBasis": "server_local",
+      "start": "2026-12-03T10:00",
+      "startBasis": "server_local",
+      "end": "2026-12-21T11:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5830"
     },
@@ -102,10 +147,14 @@
       "id": "ww-art5830-blessings-from-dewy-winds",
       "title": "Blessings From Dewy Winds",
       "category": "character-banner",
-      "featured": ["Suisui"],
+      "featured": [
+        "Suisui"
+      ],
       "version": "3.8",
-      "start": "2026-12-03T10:00", "startBasis": "server_local",
-      "end": "2026-12-21T11:59", "endBasis": "server_local",
+      "start": "2026-12-03T10:00",
+      "startBasis": "server_local",
+      "end": "2026-12-21T11:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5830"
     },
@@ -113,10 +162,14 @@
       "id": "ww-art5830-firstlight-s-herald",
       "title": "Firstlight's Herald",
       "category": "weapon-banner",
-      "featured": ["Firstlight's Herald"],
+      "featured": [
+        "Firstlight's Herald"
+      ],
       "version": "3.8",
-      "start": "2026-12-03T10:00", "startBasis": "server_local",
-      "end": "2026-12-21T11:59", "endBasis": "server_local",
+      "start": "2026-12-03T10:00",
+      "startBasis": "server_local",
+      "end": "2026-12-21T11:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5830"
     },
@@ -124,10 +177,14 @@
       "id": "ww-art5830-thousand-futures-mirrored-in-snow",
       "title": "Thousand Futures Mirrored in Snow",
       "category": "character-banner",
-      "featured": ["Hiyuki"],
+      "featured": [
+        "Hiyuki"
+      ],
       "version": "3.8",
-      "start": "2026-12-03T10:00", "startBasis": "server_local",
-      "end": "2026-12-21T11:59", "endBasis": "server_local",
+      "start": "2026-12-03T10:00",
+      "startBasis": "server_local",
+      "end": "2026-12-21T11:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5830"
     },
@@ -135,10 +192,14 @@
       "id": "ww-art5830-frostburn",
       "title": "Frostburn",
       "category": "weapon-banner",
-      "featured": ["Frostburn"],
+      "featured": [
+        "Frostburn"
+      ],
       "version": "3.8",
-      "start": "2026-12-03T10:00", "startBasis": "server_local",
-      "end": "2026-12-21T11:59", "endBasis": "server_local",
+      "start": "2026-12-03T10:00",
+      "startBasis": "server_local",
+      "end": "2026-12-21T11:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5830"
     },
@@ -147,8 +208,10 @@
       "title": "Starpath / Tideforge Reverbs II (selector convenes)",
       "category": "character-banner",
       "version": "3.8",
-      "start": "2026-11-12T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2026-12-21T11:59", "endBasis": "server_local",
+      "start": "2026-11-12T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2026-12-21T11:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://buffget.com/news/wuthering-waves-3-8-reverbs-ii-selectable-banners-key-dates-2026"
     },
@@ -157,8 +220,10 @@
       "title": "Second Coming of Solaris: Unwritten Dreams",
       "category": "event",
       "version": "3.8",
-      "start": "2026-11-12T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2026-12-21T11:59", "endBasis": "server_local",
+      "start": "2026-11-12T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2026-12-21T11:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5783"
     },
@@ -167,8 +232,10 @@
       "title": "Lahai-Roi Blocks: Turnabout",
       "category": "event",
       "version": "3.8",
-      "start": "2026-11-19T04:00", "startBasis": "server_local",
-      "end": "2026-12-03T03:59", "endBasis": "server_local",
+      "start": "2026-11-19T04:00",
+      "startBasis": "server_local",
+      "end": "2026-12-03T03:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5783"
     },
@@ -177,8 +244,10 @@
       "title": "Lollo Campaign: Groundwork",
       "category": "event",
       "version": "3.8",
-      "start": "2026-12-03T10:00", "startBasis": "server_local",
-      "end": "2026-12-17T03:59", "endBasis": "server_local",
+      "start": "2026-12-03T10:00",
+      "startBasis": "server_local",
+      "end": "2026-12-17T03:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5783"
     },
@@ -187,8 +256,10 @@
       "title": "Dreamfield Odyssey",
       "category": "event",
       "version": "3.8",
-      "start": "2026-12-03T10:00", "startBasis": "server_local",
-      "end": "2026-12-21T03:59", "endBasis": "server_local",
+      "start": "2026-12-03T10:00",
+      "startBasis": "server_local",
+      "end": "2026-12-21T03:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5783"
     },
@@ -197,8 +268,10 @@
       "title": "Gifts of Bygone Dreams (7-day login)",
       "category": "event",
       "version": "3.8",
-      "start": "2026-11-12T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2026-12-21T03:59", "endBasis": "server_local",
+      "start": "2026-11-12T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2026-12-21T03:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5783"
     },
@@ -207,8 +280,10 @@
       "title": "Whither the Wind (login)",
       "category": "event",
       "version": "3.8",
-      "start": "2026-12-07T04:00", "startBasis": "server_local",
-      "end": "2026-12-21T03:59", "endBasis": "server_local",
+      "start": "2026-12-07T04:00",
+      "startBasis": "server_local",
+      "end": "2026-12-21T03:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5783"
     },
@@ -217,8 +292,10 @@
       "title": "Endstate Matrix: Adversity Vanguard (Cycle 2)",
       "category": "endgame",
       "version": "3.8",
-      "start": "2026-11-12T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2026-12-22T03:59+08:00", "endBasis": "fixed_offset",
+      "start": "2026-11-12T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2026-12-22T03:59+08:00",
+      "endBasis": "fixed_offset",
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5783",
       "notes": "Cycle 2 began after the 3.5 update; shown here from the start of 3.8. Ends at 03:59 UTC+8 on every server."
@@ -228,8 +305,10 @@
       "title": "Endstate Matrix: next cycle (unannounced)",
       "category": "endgame",
       "version": "4.0",
-      "start": "2026-12-22T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2027-02-02T04:00+08:00", "endBasis": "fixed_offset",
+      "start": "2026-12-22T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2027-02-02T04:00+08:00",
+      "endBasis": "fixed_offset",
       "status": "estimated",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5930",
       "notes": "Placeholder. Kuro hasn't announced when the next cycle opens; past phases opened up to a week after the update."
@@ -238,10 +317,16 @@
       "id": "ww-4.0-p1-resonators",
       "title": "4.0 Phase I Resonator convenes",
       "category": "character-banner",
-      "featured": ["Night Drowned in Crimson", "Take Flight in Spring", "Distant May the Starlights Be"],
+      "featured": [
+        "Night Drowned in Crimson",
+        "Take Flight in Spring",
+        "Distant May the Starlights Be"
+      ],
       "version": "4.0",
-      "start": "2026-12-22T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2027-01-12T09:59", "endBasis": "server_local",
+      "start": "2026-12-22T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2027-01-12T09:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://gematsu.com/2026/12/wuthering-waves-version-4-0-update-embers-of-the-everbright-launches-december-22",
       "notes": "Banner names are official; which Resonators they feature and the end time aren't confirmed yet."
@@ -250,10 +335,16 @@
       "id": "ww-4.0-p1-weapons",
       "title": "4.0 Phase I weapon convenes",
       "category": "weapon-banner",
-      "featured": ["Nightmare's Desire", "Everbright Polestar", "Starfield Calibrator"],
+      "featured": [
+        "Nightmare's Desire",
+        "Everbright Polestar",
+        "Starfield Calibrator"
+      ],
       "version": "4.0",
-      "start": "2026-12-22T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2027-01-12T09:59", "endBasis": "server_local",
+      "start": "2026-12-22T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2027-01-12T09:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://gematsu.com/2026/12/wuthering-waves-version-4-0-update-embers-of-the-everbright-launches-december-22"
     },
@@ -261,10 +352,16 @@
       "id": "ww-4.0-p2-resonators",
       "title": "4.0 Phase II Resonator convenes",
       "category": "character-banner",
-      "featured": ["Aubade of Sands and Tears", "Wind of Transcendence", "False Promise for Tomorrow"],
+      "featured": [
+        "Aubade of Sands and Tears",
+        "Wind of Transcendence",
+        "False Promise for Tomorrow"
+      ],
       "version": "4.0",
-      "start": "2027-01-12T10:00", "startBasis": "server_local",
-      "end": "2027-02-01T11:59", "endBasis": "server_local",
+      "start": "2027-01-12T10:00",
+      "startBasis": "server_local",
+      "end": "2027-02-01T11:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://gematsu.com/2026/12/wuthering-waves-version-4-0-update-embers-of-the-everbright-launches-december-22"
     },
@@ -272,10 +369,16 @@
       "id": "ww-4.0-p2-weapons",
       "title": "4.0 Phase II weapon convenes",
       "category": "weapon-banner",
-      "featured": ["Meow", "Glint of Clouds", "Forged Dwarf Star"],
+      "featured": [
+        "Meow",
+        "Glint of Clouds",
+        "Forged Dwarf Star"
+      ],
       "version": "4.0",
-      "start": "2027-01-12T10:00", "startBasis": "server_local",
-      "end": "2027-02-01T11:59", "endBasis": "server_local",
+      "start": "2027-01-12T10:00",
+      "startBasis": "server_local",
+      "end": "2027-02-01T11:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://gematsu.com/2026/12/wuthering-waves-version-4-0-update-embers-of-the-everbright-launches-december-22"
     }

@@ -3,10 +3,26 @@
   "name": "Genshin Impact",
   "defaultServer": "america",
   "servers": [
-    { "id": "america", "label": "America", "utcOffset": "-05:00" },
-    { "id": "europe", "label": "Europe", "utcOffset": "+01:00" },
-    { "id": "asia", "label": "Asia", "utcOffset": "+08:00" },
-    { "id": "tw_hk_mo", "label": "TW/HK/MO", "utcOffset": "+08:00" }
+    {
+      "id": "america",
+      "label": "America",
+      "utcOffset": "-05:00"
+    },
+    {
+      "id": "europe",
+      "label": "Europe",
+      "utcOffset": "+01:00"
+    },
+    {
+      "id": "asia",
+      "label": "Asia",
+      "utcOffset": "+08:00"
+    },
+    {
+      "id": "tw_hk_mo",
+      "label": "TW/HK/MO",
+      "utcOffset": "+08:00"
+    }
   ],
   "patchLengthDays": 42,
   "patches": [
@@ -31,7 +47,11 @@
       "id": "gi-spiral-abyss",
       "title": "Spiral Abyss",
       "category": "endgame",
-      "schedule": { "type": "monthly", "day": 16, "time": "04:00" },
+      "schedule": {
+        "type": "monthly",
+        "day": 16,
+        "time": "04:00"
+      },
       "basis": "server_local",
       "status": "confirmed",
       "source": "https://support.hoyoverse.com/hc/en-us/articles/50333950598553-When-does-the-Spiral-Abyss-reset-and-what-are-the-rewards"
@@ -40,7 +60,11 @@
       "id": "gi-imaginarium-theater",
       "title": "Imaginarium Theater",
       "category": "endgame",
-      "schedule": { "type": "monthly", "day": 1, "time": "04:00" },
+      "schedule": {
+        "type": "monthly",
+        "day": 1,
+        "time": "04:00"
+      },
       "basis": "server_local",
       "status": "confirmed",
       "source": "https://hoyobuild.com/en/genshin/tools/timers"
@@ -51,10 +75,14 @@
       "id": "gi-7.2-banner-mitya",
       "title": "Myriad Patterns Unfold",
       "category": "character-banner",
-      "featured": ["Mitya"],
+      "featured": [
+        "Mitya"
+      ],
       "version": "7.2",
-      "start": "2026-11-04T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2026-11-24T17:59", "endBasis": "server_local",
+      "start": "2026-11-04T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2026-11-24T17:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/article/47284168"
     },
@@ -62,10 +90,14 @@
       "id": "gi-7.2-banner-furina",
       "title": "Chanson of Many Waters",
       "category": "character-banner",
-      "featured": ["Furina"],
+      "featured": [
+        "Furina"
+      ],
       "version": "7.2",
-      "start": "2026-11-04T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2026-11-24T17:59", "endBasis": "server_local",
+      "start": "2026-11-04T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2026-11-24T17:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/article/47284168"
     },
@@ -74,8 +106,10 @@
       "title": "Epitome Invocation (7.2 Phase I)",
       "category": "weapon-banner",
       "version": "7.2",
-      "start": "2026-11-04T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2026-11-24T17:59", "endBasis": "server_local",
+      "start": "2026-11-04T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2026-11-24T17:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/article/47284168"
     },
@@ -83,10 +117,14 @@
       "id": "gi-7.2-banner-zibai",
       "title": "Harmonious Abundance",
       "category": "character-banner",
-      "featured": ["Zibai"],
+      "featured": [
+        "Zibai"
+      ],
       "version": "7.2",
-      "start": "2026-11-24T18:00", "startBasis": "server_local",
-      "end": "2026-12-15T14:59", "endBasis": "server_local",
+      "start": "2026-11-24T18:00",
+      "startBasis": "server_local",
+      "end": "2026-12-15T14:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/article/47494924"
     },
@@ -94,10 +132,14 @@
       "id": "gi-7.2-banner-linnea",
       "title": "Ya-hoho! Compendium",
       "category": "character-banner",
-      "featured": ["Linnea"],
+      "featured": [
+        "Linnea"
+      ],
       "version": "7.2",
-      "start": "2026-11-24T18:00", "startBasis": "server_local",
-      "end": "2026-12-15T14:59", "endBasis": "server_local",
+      "start": "2026-11-24T18:00",
+      "startBasis": "server_local",
+      "end": "2026-12-15T14:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/article/47494924"
     },
@@ -106,8 +148,10 @@
       "title": "Epitome Invocation (7.2 Phase II)",
       "category": "weapon-banner",
       "version": "7.2",
-      "start": "2026-11-24T18:00", "startBasis": "server_local",
-      "end": "2026-12-15T14:59", "endBasis": "server_local",
+      "start": "2026-11-24T18:00",
+      "startBasis": "server_local",
+      "end": "2026-12-15T14:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/article/47494924"
     },
@@ -115,10 +159,14 @@
       "id": "gi-7.2-chronicled",
       "title": "Names Forged Beneath Blazing Skies (Chronicled Wish)",
       "category": "character-banner",
-      "featured": ["Natlan Chronicled Wish"],
+      "featured": [
+        "Natlan Chronicled Wish"
+      ],
       "version": "7.2",
-      "start": "2026-11-24T18:00", "startBasis": "server_local",
-      "end": "2026-12-15T14:59", "endBasis": "server_local",
+      "start": "2026-11-24T18:00",
+      "startBasis": "server_local",
+      "end": "2026-12-15T14:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/article/47494924"
     },
@@ -128,8 +176,10 @@
       "title": "The Grand Defense: Defy the Unjust Judgment",
       "category": "event",
       "version": "7.2",
-      "start": "2026-11-04T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2026-12-16T07:00", "endBasis": "server_local",
+      "start": "2026-11-04T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2026-12-16T07:00",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/article/47284166"
     },
@@ -139,8 +189,10 @@
       "title": "Where Kristall Roots Run Deep",
       "category": "event",
       "version": "7.2",
-      "start": "2026-11-04T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2027-01-26T14:59", "endBasis": "server_local",
+      "start": "2026-11-04T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2027-01-26T14:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/official/2/notices",
       "notes": "Exploration missions with 400 bonus Primogems."
@@ -150,8 +202,10 @@
       "title": "Stress Block Smashing Project",
       "category": "event",
       "version": "7.2",
-      "start": "2026-11-20T10:00", "startBasis": "server_local",
-      "end": "2026-11-30T03:59", "endBasis": "server_local",
+      "start": "2026-11-20T10:00",
+      "startBasis": "server_local",
+      "end": "2026-11-30T03:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/article/47482557"
     },
@@ -160,8 +214,10 @@
       "title": "Frames of Fierce Splendor",
       "category": "event",
       "version": "7.2",
-      "start": "2026-11-27T10:00", "startBasis": "server_local",
-      "end": "2026-12-07T03:59", "endBasis": "server_local",
+      "start": "2026-11-27T10:00",
+      "startBasis": "server_local",
+      "end": "2026-12-07T03:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/article/47495002"
     },
@@ -170,8 +226,10 @@
       "title": "Ley Line Overflow",
       "category": "event",
       "version": "7.2",
-      "start": "2026-12-07T04:00", "startBasis": "server_local",
-      "end": "2026-12-14T03:59", "endBasis": "server_local",
+      "start": "2026-12-07T04:00",
+      "startBasis": "server_local",
+      "end": "2026-12-14T03:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/article/47495002"
     },
@@ -180,21 +238,26 @@
       "title": "Stygian Onslaught",
       "category": "endgame",
       "version": "7.2",
-      "start": "2026-11-11T10:00", "startBasis": "server_local",
-      "end": "2026-12-15T03:59", "endBasis": "server_local",
+      "start": "2026-11-11T10:00",
+      "startBasis": "server_local",
+      "end": "2026-12-15T03:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/main/src/data/timeline.js"
     },
-
     {
       "id": "gi-ann-22037",
       "annId": 22037,
       "title": "Darkest Night Turns to Dawn",
       "category": "character-banner",
-      "featured": ["Anastasya"],
+      "featured": [
+        "Anastasya"
+      ],
       "version": "7.3",
-      "start": "2026-12-16T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2027-01-05T17:59", "endBasis": "server_local",
+      "start": "2026-12-16T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2027-01-05T17:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/official/2/notices"
     },
@@ -203,10 +266,14 @@
       "annId": 22038,
       "title": "In the Pale Star's Service",
       "category": "character-banner",
-      "featured": ["Danica"],
+      "featured": [
+        "Danica"
+      ],
       "version": "7.3",
-      "start": "2026-12-16T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2027-01-05T17:59", "endBasis": "server_local",
+      "start": "2026-12-16T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2027-01-05T17:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/official/2/notices"
     },
@@ -215,10 +282,15 @@
       "annId": 22043,
       "title": "Epitome Invocation (7.3 Phase I)",
       "category": "weapon-banner",
-      "featured": ["Silverdawn", "Torrents of Spring"],
+      "featured": [
+        "Silverdawn",
+        "Torrents of Spring"
+      ],
       "version": "7.3",
-      "start": "2026-12-16T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2027-01-05T17:59", "endBasis": "server_local",
+      "start": "2026-12-16T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2027-01-05T17:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/official/2/notices"
     },
@@ -226,10 +298,15 @@
       "id": "gi-7.3-phase2-banners",
       "title": "7.3 Phase II character banners",
       "category": "character-banner",
-      "featured": ["Nicole", "Varka"],
+      "featured": [
+        "Nicole",
+        "Varka"
+      ],
       "version": "7.3",
-      "start": "2027-01-05T18:00", "startBasis": "server_local",
-      "end": "2027-01-26T14:59", "endBasis": "server_local",
+      "start": "2027-01-05T18:00",
+      "startBasis": "server_local",
+      "end": "2027-01-26T14:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://bloxodes.com/articles/genshin-impact-7-3-banners",
       "notes": "Lineup from third-party coverage; times follow the usual Phase II pattern. Replace once the official notice is out."
@@ -239,8 +316,10 @@
       "title": "Epitome Invocation (7.3 Phase II)",
       "category": "weapon-banner",
       "version": "7.3",
-      "start": "2027-01-05T18:00", "startBasis": "server_local",
-      "end": "2027-01-26T14:59", "endBasis": "server_local",
+      "start": "2027-01-05T18:00",
+      "startBasis": "server_local",
+      "end": "2027-01-26T14:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://www.hoyolab.com/official/2/notices"
     },
@@ -250,8 +329,10 @@
       "title": "Archon Quest bonus: \"The World She Loves\"",
       "category": "event",
       "version": "7.3",
-      "start": "2026-12-16T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2027-01-26T14:59", "endBasis": "server_local",
+      "start": "2026-12-16T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2027-01-26T14:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/official/2/notices"
     },
@@ -261,8 +342,10 @@
       "title": "Bequeathed Bounty",
       "category": "event",
       "version": "7.3",
-      "start": "2026-12-16T11:00+08:00", "startBasis": "after_maintenance",
-      "end": "2027-01-25T03:59", "endBasis": "server_local",
+      "start": "2026-12-16T11:00+08:00",
+      "startBasis": "after_maintenance",
+      "end": "2027-01-25T03:59",
+      "endBasis": "server_local",
       "status": "confirmed",
       "source": "https://www.hoyolab.com/official/2/notices"
     },
@@ -271,8 +354,10 @@
       "title": "A Study in Divergence",
       "category": "event",
       "version": "7.3",
-      "start": "2026-12-18T10:00", "startBasis": "server_local",
-      "end": "2026-12-28T03:59", "endBasis": "server_local",
+      "start": "2026-12-18T10:00",
+      "startBasis": "server_local",
+      "end": "2026-12-28T03:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://fandomwire.com/genshin-impact-all-events-for-version-7-3-confirmed/",
       "notes": "Dates announced; times assumed (events usually open 10:00 and close 03:59 server time)."
@@ -282,8 +367,10 @@
       "title": "The Wind's Refrain, the Flower's Name",
       "category": "event",
       "version": "7.3",
-      "start": "2026-12-31T10:00", "startBasis": "server_local",
-      "end": "2027-01-18T03:59", "endBasis": "server_local",
+      "start": "2026-12-31T10:00",
+      "startBasis": "server_local",
+      "end": "2027-01-18T03:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://fandomwire.com/genshin-impact-all-events-for-version-7-3-confirmed/",
       "notes": "Flagship event. Free 4-star claymore Blazing Lionfang."
@@ -293,8 +380,10 @@
       "title": "Strategic Planning: Insightful Inquiry",
       "category": "event",
       "version": "7.3",
-      "start": "2027-01-08T10:00", "startBasis": "server_local",
-      "end": "2027-01-18T03:59", "endBasis": "server_local",
+      "start": "2027-01-08T10:00",
+      "startBasis": "server_local",
+      "end": "2027-01-18T03:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://fandomwire.com/genshin-impact-all-events-for-version-7-3-confirmed/"
     },
@@ -303,8 +392,10 @@
       "title": "Overflowing Favor (double artifact drops)",
       "category": "event",
       "version": "7.3",
-      "start": "2027-01-18T04:00", "startBasis": "server_local",
-      "end": "2027-01-25T03:59", "endBasis": "server_local",
+      "start": "2027-01-18T04:00",
+      "startBasis": "server_local",
+      "end": "2027-01-25T03:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://fandomwire.com/genshin-impact-all-events-for-version-7-3-confirmed/"
     },
@@ -313,8 +404,10 @@
       "title": "Stygian Onslaught",
       "category": "endgame",
       "version": "7.3",
-      "start": "2026-12-23T10:00", "startBasis": "server_local",
-      "end": "2027-01-26T03:59", "endBasis": "server_local",
+      "start": "2026-12-23T10:00",
+      "startBasis": "server_local",
+      "end": "2027-01-26T03:59",
+      "endBasis": "server_local",
       "status": "estimated",
       "source": "https://fandomwire.com/genshin-impact-all-events-for-version-7-3-confirmed/",
       "notes": "Dates announced; times follow the previous cycle (opens 10:00, closes 03:59 server time). There's a gap between Dec 15 and Dec 23 with no Stygian Onslaught open."
