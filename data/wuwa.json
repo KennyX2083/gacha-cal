@@ -30,6 +30,7 @@
     }
   ],
   "patchLengthDays": 42,
+  "maintenanceHours": 7,
   "lastSeenArticleId": 5930,
   "patches": [
     {
@@ -63,6 +64,42 @@
       "status": "estimated",
       "source": "https://topuplist.com/blogs/detail/wuthering-waves-september-2026-events-3-6-phase-2-version-3-7",
       "notes": "Projected on a 28-day cycle (Mondays) from the Sep 28, 2026 reset. Check one reset in-game and move the anchor forward to confirm."
+    },
+    {
+      "id": "ww-tower-of-adversity",
+      "title": "Tower of Adversity",
+      "category": "endgame",
+      "schedule": {
+        "type": "interval",
+        "anchor": "2026-09-14T04:00",
+        "days": 28
+      },
+      "basis": "server_local",
+      "confirmedThrough": "2026-09-14",
+      "status": "estimated",
+      "source": "https://topuplist.com/blogs/detail/wuthering-waves-september-2026-events-3-6-phase-2-version-3-7",
+      "notes": "Projected on a 28-day cycle (Mondays) from the Sep 14, 2026 reset. Check one reset in-game and move the anchor forward to confirm."
+    },
+    {
+      "id": "ww-endstate-matrix",
+      "title": "Endstate Matrix",
+      "category": "endgame",
+      "schedule": {
+        "type": "patch",
+        "start": {
+          "days": 7,
+          "time": "04:00"
+        },
+        "end": {
+          "days": 0,
+          "time": "03:59",
+          "offset": "+08:00"
+        }
+      },
+      "basis": "server_local",
+      "status": "estimated",
+      "source": "https://gamemarket.gg/news/wuthering-waves/wuthering-waves-33-guide-endstate-matrix-phase-2",
+      "notes": "One phase per version: usually opens about a week after the update and closes at 03:59 (UTC+8) on the next update day. Challenge cycles span several versions; phase rewards reset each version."
     }
   ],
   "events": [
@@ -288,7 +325,7 @@
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5783"
     },
     {
-      "id": "ww-endstate-matrix-cycle2",
+      "id": "ww-endstate-matrix-3.8",
       "title": "Endstate Matrix: Adversity Vanguard (Cycle 2)",
       "category": "endgame",
       "version": "3.8",
@@ -299,19 +336,6 @@
       "status": "confirmed",
       "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5783",
       "notes": "Cycle 2 began after the 3.5 update; shown here from the start of 3.8. Ends at 03:59 UTC+8 on every server."
-    },
-    {
-      "id": "ww-endstate-matrix-next",
-      "title": "Endstate Matrix: next cycle (unannounced)",
-      "category": "endgame",
-      "version": "4.0",
-      "start": "2026-12-22T11:00+08:00",
-      "startBasis": "after_maintenance",
-      "end": "2027-02-02T04:00+08:00",
-      "endBasis": "fixed_offset",
-      "status": "estimated",
-      "source": "https://wutheringwaves.kurogames.com/en/main/news/detail/5930",
-      "notes": "Placeholder. Kuro hasn't announced when the next cycle opens; past phases opened up to a week after the update."
     },
     {
       "id": "ww-4.0-p1-resonators",

@@ -5,6 +5,7 @@ Exits non-zero and prints every problem found.
 """
 from __future__ import annotations
 
+import re
 import sys
 
 from common import ABS_RE, BASES, CATEGORIES, LOCAL_RE, STATUSES, load, to_utc
@@ -45,8 +46,13 @@ def validate(game: str) -> list[str]:
         if rule.get("category") not in CATEGORIES:
             errors.append(f"{game} recurring {rid}: bad category")
         sched = rule.get("schedule", {})
-        if sched.get("type") not in {"monthly", "interval"}:
-            errors.append(f"{game} recurring {rid}: schedule.type must be monthly or interval")
+        if sched.get("type") not in {"monthly", "interval", "patch"}:
+            errors.append(f"{game} recurring {rid}: schedule.type must be monthly, interval or patch")
+        if sched.get("type") == "patch":
+            for key in ("start", "end"):
+                part = sched.get(key, {})
+                if not isinstance(part.get("days"), int) or not re.match(r"^\d{2}:\d{2}$", part.get("time", "")):
+                    errors.append(f"{game} recurring {rid}: schedule.{key} needs integer days and HH:MM time")
         if sched.get("type") == "interval" and not LOCAL_RE.match(sched.get("anchor", "")):
             errors.append(f"{game} recurring {rid}: interval anchor must be a server-local time")
 

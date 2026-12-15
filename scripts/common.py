@@ -82,8 +82,8 @@ def write_summary(lines: list[str], path: Path | None) -> None:
 def ensure_future_patches(data: dict, now: datetime, horizon_days: int = 14) -> list[str]:
     """Append projected patches until the schedule reaches now + horizon.
 
-    A projected patch starts 5 hours after the previous one ends (the usual
-    maintenance window) and lasts patchLengthDays. It's marked estimated.
+    A projected patch starts maintenanceHours after the previous one ends
+    (the usual maintenance window) and lasts patchLengthDays. It's marked estimated.
     Returns a description of each patch added.
     """
     added = []
@@ -91,7 +91,7 @@ def ensure_future_patches(data: dict, now: datetime, horizon_days: int = 14) -> 
     while to_utc(data["patches"][-1]["end"]) < now + timedelta(days=horizon_days):
         last = data["patches"][-1]
         end_local = datetime.fromisoformat(last["end"])
-        start_local = end_local + timedelta(hours=5)
+        start_local = end_local + timedelta(hours=data.get("maintenanceHours", 5))
         major, minor = last["version"].split(".")
         nxt = {
             "version": f"{major}.{int(minor) + 1}",
