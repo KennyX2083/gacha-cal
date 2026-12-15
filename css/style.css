@@ -1,18 +1,21 @@
 :root {
-  --bg: #0f1218;
-  --panel: #171b24;
-  --panel-2: #1e2330;
-  --line: #2a3040;
-  --text: #e6e9f0;
-  --muted: #8c93a6;
-  --genshin: #e2b65c;
-  --wuwa: #4fd1c5;
-  --character-banner: #e9779e;
-  --weapon-banner: #f0a14f;
-  --event: #6e9cff;
-  --endgame: #a97cf2;
-  --now: #ff5c5c;
-  --radius: 8px;
+  --bg: #1d2233;
+  --panel: #252b40;
+  --panel-2: #2e3550;
+  --line: #3a4260;
+  --grid-line: rgba(255, 255, 255, 0.07);
+  --text: #edf0f7;
+  --muted: #9aa3bd;
+  --genshin: #f2c46d;
+  --wuwa: #5fd8cb;
+  /* Pastel bar colors with dark text, for readability */
+  --character-banner: #f5a9c4;
+  --weapon-banner: #f9bf80;
+  --event: #9fc0ff;
+  --endgame: #c4abff;
+  --bar-text: #1b1f2e;
+  --now: #ff6b6b;
+  --radius: 10px;
   color-scheme: dark;
 }
 
@@ -22,54 +25,48 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-a { color: #9cc0ff; }
+a { color: #a9c6ff; }
 
+/* ---------- Header + filters ---------- */
 .top {
-  padding: 20px 24px 8px;
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 8px 24px;
+  padding: 18px 24px 6px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px;
 }
-.resets { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 13px; }
-.reset b { color: var(--g); font-weight: 600; margin-right: 4px; }
-.top h1 { margin: 0; font-size: 22px; letter-spacing: 0.2px; }
-.top .sub { margin: 4px 0 0; color: var(--muted); }
+.top h1 { margin: 0; font-size: 22px; }
+.top-right { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.resets { color: var(--muted); font-size: 14px; }
 
-/* ---------- Controls ---------- */
 .controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
-  padding: 12px 24px;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 10px 24px 14px;
   border-bottom: 1px solid var(--line);
 }
-.group { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.group legend { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; padding: 0; }
 
 .chip {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 10px;
+  padding: 5px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--panel);
   cursor: pointer;
   user-select: none;
+  font-size: 14px;
 }
 .chip input { accent-color: var(--c, #888); margin: 0; }
 .chip:has(input:not(:checked)) { opacity: 0.5; }
-.chip.game-genshin { --c: var(--genshin); }
-.chip.game-wuwa { --c: var(--wuwa); }
 .chip.cat-character-banner { --c: var(--character-banner); }
 .chip.cat-weapon-banner { --c: var(--weapon-banner); }
 .chip.cat-event { --c: var(--event); }
 .chip.cat-endgame { --c: var(--endgame); }
-.chip.est-chip { --c: #ffcf70; border-style: dashed; }
+.chip.est-chip { --c: #ffd27a; border-style: dashed; }
 
-.select { display: inline-flex; gap: 6px; align-items: center; margin-right: 8px; }
+.select { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); }
 select {
   background: var(--panel); color: var(--text);
-  border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px;
+  border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font: inherit;
 }
 
 main { padding: 16px 24px 8px; }
@@ -86,10 +83,10 @@ main { padding: 16px 24px 8px; }
 .col h2 { font-size: 15px; margin: 0 0 10px; }
 .col .hint, .count { color: var(--muted); font-weight: normal; font-size: 12px; }
 
-.cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
+.cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 340px; overflow-y: auto; }
 .card {
   background: var(--panel-2);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 7px 10px;
   border-left: 4px solid var(--cat, #666);
   cursor: pointer;
@@ -97,8 +94,8 @@ main { padding: 16px 24px 8px; }
 .card:hover, .card:focus { outline: 1px solid var(--line); }
 .card.estimated { border-left-style: dashed; }
 .card-top { display: flex; gap: 8px; font-size: 11px; color: var(--muted); }
-.card .tag { font-weight: 600; color: var(--g); }
-.card .est { color: #ffcf70; }
+.card .tag { font-weight: 700; color: var(--g); }
+.card .est { color: #ffd27a; }
 .card-title { font-weight: 600; margin: 2px 0; overflow-wrap: anywhere; }
 .card-when { color: var(--muted); font-size: 12px; }
 .cards .empty { color: var(--muted); padding: 6px 2px; }
@@ -111,74 +108,90 @@ main { padding: 16px 24px 8px; }
 .cat-endgame { --cat: var(--endgame); }
 
 /* ---------- Timeline ---------- */
-.timeline-wrap { margin-top: 20px; }
-.timeline-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.timeline-head h2 { font-size: 15px; margin: 0; }
-.legend { display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 12px; }
-.lg::before { content: ""; display: inline-block; width: 18px; height: 10px; margin-right: 5px; vertical-align: middle; border-radius: 3px; background: #7a83a0; }
-.lg.estimated::before { background: repeating-linear-gradient(135deg, #7a83a0 0 4px, transparent 4px 8px); outline: 1px dashed #7a83a0; }
-.legend button, .close {
+.timeline-wrap { margin-top: 22px; }
+.timeline-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+
+.tabs { display: flex; gap: 4px; }
+.tab {
+  font: inherit; font-weight: 600; color: var(--muted);
+  background: transparent; border: 1px solid transparent; border-bottom: none;
+  border-radius: 10px 10px 0 0; padding: 8px 16px; cursor: pointer;
+}
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { color: var(--g); background: var(--panel); border-color: var(--line); }
+
+.legend { display: flex; gap: 14px; align-items: center; color: var(--muted); font-size: 13px; padding-bottom: 6px; }
+.lg::before { content: ""; display: inline-block; width: 20px; height: 12px; margin-right: 6px; vertical-align: middle; border-radius: 4px; background: #b9c2dc; }
+.lg.estimated::before {
+  background: repeating-linear-gradient(135deg, #b9c2dc 0 5px, #7e88a6 5px 10px);
+}
+.legend button, .close, .d-ics {
   background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
-  border-radius: 6px; padding: 4px 10px; cursor: pointer;
+  border-radius: 8px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: 13px;
 }
 
 .timeline {
-  margin-top: 8px;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
   background: var(--panel);
 }
-.grid { position: relative; padding-bottom: 8px; }
-
-.days { position: sticky; top: 0; height: 34px; border-bottom: 1px solid var(--line); background: var(--panel); z-index: 2; }
-.day {
-  position: absolute; top: 0; height: 34px;
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  padding-bottom: 4px; font-size: 11px; color: var(--muted);
-  border-left: 1px solid rgba(255, 255, 255, 0.03);
+.grid {
+  position: relative;
+  padding-bottom: 14px;
+  /* one vertical line per day, so you can see exactly where bars end */
+  background-image: repeating-linear-gradient(to right, var(--grid-line) 0 1px, transparent 1px var(--day));
 }
-.day b { font-size: 10px; color: var(--text); }
-.day.weekend { background: rgba(255, 255, 255, 0.025); }
+
+.days { position: sticky; top: 0; height: 40px; border-bottom: 1px solid var(--line); background: var(--panel); z-index: 3; }
+.day {
+  position: absolute; top: 0; height: 40px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding-bottom: 5px; font-size: 12px; color: var(--muted);
+  border-left: 1px solid var(--grid-line);
+}
+.day b { font-size: 11px; color: var(--text); }
+.day.weekend { color: #c3c9db; background: rgba(255, 255, 255, 0.03); }
 .day.today { color: var(--now); font-weight: 700; }
 
-.group-label {
-  position: sticky; left: 0; display: inline-block;
-  margin: 10px 0 2px; padding: 2px 10px;
-  font-weight: 700; color: var(--g);
-}
-.row { position: relative; height: 26px; margin: 3px 0; }
+.row { position: relative; height: 34px; margin: 8px 0; }
+.row.cat-start { margin-top: 20px; }
+.row.patch-row { height: 26px; margin-top: 10px; }
 
 .bar {
-  position: absolute; top: 0; height: 24px;
-  border: 0; border-radius: 5px;
-  padding: 0;
-  background: color-mix(in srgb, var(--cat) 75%, #000);
-  border-left: 3px solid var(--g);
-  color: #fff; font-size: 12px; box-sizing: border-box;
+  position: absolute; top: 0; height: 34px;
+  border-radius: 8px;
+  background: var(--cat);
+  color: var(--bar-text);
+  font-size: 14px; font-weight: 600;
   white-space: nowrap;
   /* clip-path (not overflow) so the label can stay sticky while scrolling */
-  clip-path: inset(0 round 5px);
+  clip-path: inset(0 round 8px);
   cursor: pointer;
+  z-index: 2;
 }
-.bar span { position: sticky; left: 6px; display: inline-block; line-height: 24px; padding: 0 8px 0 6px; }
-.bar:hover, .bar:focus-visible { filter: brightness(1.15); outline: none; }
+.bar span { position: sticky; left: 4px; display: inline-block; line-height: 34px; padding: 0 10px; }
+.bar:hover, .bar:focus-visible { filter: brightness(1.08); outline: none; }
 .bar.estimated {
   background:
-    repeating-linear-gradient(135deg, rgba(0,0,0,0.28) 0 6px, transparent 6px 12px),
-    color-mix(in srgb, var(--cat) 55%, #000);
-  outline: 1px dashed color-mix(in srgb, var(--cat) 80%, #fff);
-  outline-offset: -1px;
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0 8px, transparent 8px 16px),
+    color-mix(in srgb, var(--cat) 80%, #6b7391);
 }
 .bar.patch {
-  background: color-mix(in srgb, var(--g) 18%, transparent);
-  border-left: 3px solid var(--g);
-  color: var(--g); font-weight: 600; cursor: default;
+  top: 0; height: 26px;
+  background: color-mix(in srgb, var(--g) 22%, var(--panel));
+  color: var(--g); font-size: 13px; cursor: default;
 }
-.bar.patch.estimated { outline: 1px dashed color-mix(in srgb, var(--g) 50%, transparent); }
+.bar.patch span { line-height: 26px; }
+.bar.patch.estimated {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 8px, transparent 8px 16px),
+    color-mix(in srgb, var(--g) 14%, var(--panel));
+}
 
-.past-shade { position: absolute; top: 34px; bottom: 0; left: 0; background: rgba(0, 0, 0, 0.22); z-index: 1; pointer-events: none; }
-.now-line { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--now); z-index: 3; pointer-events: none; }
+.past-shade { position: absolute; top: 40px; bottom: 0; left: 0; background: rgba(10, 12, 20, 0.28); z-index: 2; pointer-events: none; }
+.now-line { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--now); z-index: 4; pointer-events: none; }
+.timeline-empty { color: var(--muted); padding: 20px; position: sticky; left: 0; }
 
 /* ---------- Details dialog ---------- */
 dialog {
@@ -195,16 +208,16 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 .d-status { font-weight: 600; }
 .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: var(--panel-2); border: 1px solid var(--line); }
 .pill.cat-character-banner, .pill.cat-weapon-banner, .pill.cat-event, .pill.cat-endgame { border-color: var(--cat); color: var(--cat); }
-.pill.estimated { color: #ffcf70; border-color: #ffcf70; }
-.pill.confirmed { color: #7ee0a0; border-color: #7ee0a0; }
+.pill.estimated { color: #ffd27a; border-color: #ffd27a; }
+.pill.confirmed { color: #8ee6ad; border-color: #8ee6ad; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
 dt { color: var(--muted); }
 dd { margin: 0; }
 dd small { color: var(--muted); }
 .d-notes { color: var(--muted); font-size: 13px; }
 .d-actions { display: flex; gap: 14px; align-items: center; }
-.d-ics { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
 
 .error { background: #4a1d1d; padding: 10px; border-radius: 6px; }
 
 footer { padding: 8px 24px 28px; color: var(--muted); font-size: 12px; }
+footer p { margin: 4px 0; }

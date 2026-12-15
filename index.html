@@ -10,32 +10,19 @@
 </head>
 <body>
   <header class="top">
-    <div class="brand">
-      <h1>Gacha Calendar</h1>
-      <p class="sub">Genshin Impact + Wuthering Waves · times shown in <strong id="tz">your timezone</strong></p>
+    <h1>Gacha Calendar</h1>
+    <div class="top-right">
+      <span id="resets" class="resets"></span>
+      <label class="select">Server <select id="region"></select></label>
     </div>
-    <div id="resets" class="resets" aria-live="polite"></div>
   </header>
 
   <section class="controls" aria-label="Filters">
-    <fieldset class="group">
-      <legend>Games</legend>
-      <label class="chip game-genshin"><input type="checkbox" name="game" value="genshin" checked> Genshin</label>
-      <label class="chip game-wuwa"><input type="checkbox" name="game" value="wuwa" checked> WuWa</label>
-    </fieldset>
-    <fieldset class="group">
-      <legend>Categories</legend>
-      <label class="chip cat-character-banner"><input type="checkbox" name="cat" value="character-banner" checked> Character banners</label>
-      <label class="chip cat-weapon-banner"><input type="checkbox" name="cat" value="weapon-banner" checked> Weapon banners</label>
-      <label class="chip cat-event"><input type="checkbox" name="cat" value="event" checked> Events</label>
-      <label class="chip cat-endgame"><input type="checkbox" name="cat" value="endgame" checked> Endgame</label>
-      <label class="chip est-chip"><input type="checkbox" id="show-estimated" checked> Show estimated</label>
-    </fieldset>
-    <fieldset class="group">
-      <legend>Servers</legend>
-      <label class="select">Genshin <select id="server-genshin"></select></label>
-      <label class="select">WuWa <select id="server-wuwa"></select></label>
-    </fieldset>
+    <label class="chip cat-character-banner"><input type="checkbox" name="cat" value="character-banner" checked> Character banners</label>
+    <label class="chip cat-weapon-banner"><input type="checkbox" name="cat" value="weapon-banner" checked> Weapon banners</label>
+    <label class="chip cat-event"><input type="checkbox" name="cat" value="event" checked> Events</label>
+    <label class="chip cat-endgame"><input type="checkbox" name="cat" value="endgame" checked> Endgame</label>
+    <label class="chip est-chip"><input type="checkbox" id="show-estimated" checked> Show estimated</label>
   </section>
 
   <main>
@@ -56,10 +43,13 @@
 
     <section class="timeline-wrap" aria-label="Timeline">
       <div class="timeline-head">
-        <h2>Timeline</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab game-genshin" role="tab" data-game="genshin">Genshin Impact</button>
+          <button type="button" class="tab game-wuwa" role="tab" data-game="wuwa">Wuthering Waves</button>
+        </div>
         <div class="legend">
           <span class="lg confirmed">Confirmed</span>
-          <span class="lg estimated">Estimated</span>
+          <span class="lg estimated">Estimated (striped)</span>
           <button id="jump-today" type="button">Jump to today</button>
         </div>
       </div>
@@ -73,6 +63,7 @@
   </dialog>
 
   <footer>
+    <p>Times are in your timezone (<span id="tz">local</span>).</p>
     <p>Fan-made, not affiliated with HoYoverse or Kuro Games. Dates come from official notices where possible; anything marked <em>estimated</em> is a projection.
       Data: <a href="data/genshin.json">genshin.json</a> · <a href="data/wuwa.json">wuwa.json</a></p>
   </footer>

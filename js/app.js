@@ -18,15 +18,25 @@ const BASIS_LABEL = {
   after_maintenance: 'after maintenance (approximate)',
 };
 
-const DAY_PX = 30;
+// One region picker for both games. Every Asia-side server (Asia, TW/HK/MO,
+// SEA, HMT) is UTC+8, so three regions cover all of them.
+const REGIONS = [
+  { id: 'america', label: 'America', utcOffset: '-05:00' },
+  { id: 'europe', label: 'Europe', utcOffset: '+01:00' },
+  { id: 'asia', label: 'Asia / TW·HK·MO / SEA', utcOffset: '+08:00' },
+];
+
+const DAY_PX = 36;
+const BAR_INSET = 4; // px trimmed off each end so back-to-back bars have a visible gap
 const PAST_DAYS = 14;
 const FUTURE_DAYS = 63;
 const STORAGE_KEY = 'gacha-cal-settings';
 
 const state = {
   data: {},
-  games: new Set(GAMES),
+  tab: 'genshin',
   cats: new Set(Object.keys(CAT_LABEL)),
+  region: 'america',
   servers: {},
   showEstimated: true,
 };
@@ -50,44 +60,47 @@ async function main() {
 function loadSettings() {
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { /* ignore */ }
-  if (Array.isArray(saved.games)) state.games = new Set(saved.games);
+  if (GAMES.includes(saved.tab)) state.tab = saved.tab;
   if (Array.isArray(saved.cats)) state.cats = new Set(saved.cats);
   if (typeof saved.showEstimated === 'boolean') state.showEstimated = saved.showEstimated;
+  if (REGIONS.some((r) => r.id === saved.region)) state.region = saved.region;
+  applyRegion();
+}
+
+// Map the chosen region onto each game's server list.
+function applyRegion() {
+  const region = REGIONS.find((r) => r.id === state.region);
   for (const g of GAMES) {
-    const valid = state.data[g].servers.map((s) => s.id);
-    const wanted = saved.servers?.[g];
-    state.servers[g] = valid.includes(wanted) ? wanted : state.data[g].defaultServer;
+    const servers = state.data[g].servers;
+    state.servers[g] = (servers.find((s) => s.utcOffset === region.utcOffset) || servers[0]).id;
   }
 }
 
 function saveSettings() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
-    games: [...state.games], cats: [...state.cats], servers: state.servers,
+    tab: state.tab, cats: [...state.cats], region: state.region,
     showEstimated: state.showEstimated,
   }));
 }
 
 function setupControls() {
-  document.querySelectorAll('input[name="game"]').forEach((box) => {
-    box.checked = state.games.has(box.value);
-    box.addEventListener('change', () => toggle(state.games, box));
-  });
   document.querySelectorAll('input[name="cat"]').forEach((box) => {
     box.checked = state.cats.has(box.value);
-    box.addEventListener('change', () => toggle(state.cats, box));
-  });
-  for (const g of GAMES) {
-    const sel = $(`#server-${g}`);
-    for (const s of state.data[g].servers) {
-      sel.add(new Option(`${s.label} (UTC${s.utcOffset})`, s.id));
-    }
-    sel.value = state.servers[g];
-    sel.addEventListener('change', () => {
-      state.servers[g] = sel.value;
+    box.addEventListener('change', () => {
+      if (box.checked) state.cats.add(box.value); else state.cats.delete(box.value);
       saveSettings();
       render();
     });
-  }
+  });
+  const sel = $('#region');
+  for (const r of REGIONS) sel.add(new Option(r.label, r.id));
+  sel.value = state.region;
+  sel.addEventListener('change', () => {
+    state.region = sel.value;
+    applyRegion();
+    saveSettings();
+    render();
+  });
   const est = $('#show-estimated');
   est.checked = state.showEstimated;
   est.addEventListener('change', () => {
@@ -95,13 +108,15 @@ function setupControls() {
     saveSettings();
     render();
   });
+  document.querySelectorAll('.tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.tab = btn.dataset.game;
+      saveSettings();
+      render();
+      scrollToToday();
+    });
+  });
   $('#jump-today').addEventListener('click', scrollToToday);
-}
-
-function toggle(set, box) {
-  if (box.checked) set.add(box.value); else set.delete(box.value);
-  saveSettings();
-  render();
 }
 
 function range(now) {
@@ -112,7 +127,6 @@ function range(now) {
 function visibleItems(now) {
   const { from, to } = range(now);
   return GAMES
-    .filter((g) => state.games.has(g))
     .flatMap((g) => buildItems(state.data[g], state.servers[g], from, to))
     .filter((it) => state.cats.has(it.category))
     .filter((it) => state.showEstimated || it.status !== 'estimated');
@@ -129,12 +143,9 @@ function render() {
 // ---------- Daily reset countdowns ----------
 
 function renderResets(now) {
-  const parts = GAMES.map((g) => {
-    const server = state.data[g].servers.find((s) => s.id === state.servers[g]);
-    const ms = nextDailyReset(server.utcOffset, now);
-    return `<span class="reset game-${g}"><b>${GAME_LABEL[g]}</b> daily reset in ${humanDuration(ms - now)}</span>`;
-  });
-  $('#resets').innerHTML = parts.join('');
+  // Both games reset dailies at 04:00 server time, and both use the same region.
+  const offset = REGIONS.find((r) => r.id === state.region).utcOffset;
+  $('#resets').textContent = `Daily reset in ${humanDuration(nextDailyReset(offset, now) - now)}`;
 }
 
 // ---------- Quick view ----------
@@ -211,40 +222,53 @@ function renderTimeline(items, now) {
   }
   grid.append(head);
 
-  for (const g of GAMES) {
-    if (!state.games.has(g)) continue;
-    const label = document.createElement('div');
-    label.className = `group-label game-${g}`;
-    label.textContent = state.data[g].name;
-    grid.append(label);
+  const g = state.tab;
+  document.querySelectorAll('.tab').forEach((btn) => {
+    btn.setAttribute('aria-selected', String(btn.dataset.game === g));
+  });
+  grid.className = `grid game-${g}`;
+  grid.style.setProperty('--day', `${DAY_PX}px`);
 
-    // Patch row
-    const patchRow = row();
-    for (const p of buildPatches(state.data[g], to)) {
-      if (p.endMs < from || p.startMs > to) continue;
-      const bar = makeBar(p, x, width, `game-${g} patch ${p.status}`, `Version ${p.version}${p.projected ? ' (projected)' : ''}`);
-      bar.removeAttribute('role');
-      bar.tabIndex = -1;
-      bar.title = `Version ${p.version}: ${formatDateTime(p.startMs)} – ${formatDateTime(p.endMs)}`;
-      patchRow.append(bar);
-    }
-    grid.append(patchRow);
+  // Version row
+  const patchRow = row('patch-row');
+  for (const p of buildPatches(state.data[g], to)) {
+    if (p.endMs < from || p.startMs > to) continue;
+    const bar = makeBar(p, x, width, `patch ${p.status}`, `Version ${p.version}${p.projected ? ' (projected)' : ''}`);
+    bar.removeAttribute('role');
+    bar.tabIndex = -1;
+    bar.title = `Version ${p.version}: ${formatDateTime(p.startMs)} – ${formatDateTime(p.endMs)}`;
+    patchRow.append(bar);
+  }
+  grid.append(patchRow);
 
-    const mine = items
-      .filter((i) => i.game === g)
-      .sort((a, b) => catOrder(a) - catOrder(b) || a.startMs - b.startMs);
-    // Pack items into rows greedily so non-overlapping items share a row.
-    const rows = [];
-    for (const it of mine) {
-      let r = rows.find((rr) => rr.cat === it.category && rr.lastEnd <= it.startMs);
-      if (!r) { r = { cat: it.category, lastEnd: 0, el: row() }; rows.push(r); }
-      r.lastEnd = it.endMs;
-      const bar = makeBar(it, x, width, `game-${g} cat-${it.category} ${it.status}`, displayTitle(it));
-      bar.addEventListener('click', () => showDetails(it));
-      bar.addEventListener('keydown', (e) => { if (e.key === 'Enter') showDetails(it); });
-      r.el.append(bar);
+  const mine = items
+    .filter((i) => i.game === g)
+    .sort((a, b) => catOrder(a) - catOrder(b) || a.startMs - b.startMs);
+  // Pack items into rows greedily: back-to-back items (like Phase I then
+  // Phase II) share a row, separated by the bar inset.
+  const rows = [];
+  // Each endgame mode keeps its own row so cycles line up (Abyss, Theater...).
+  const lane = (it) => (it.category === 'endgame' ? `endgame:${it.title.split(':')[0]}` : it.category);
+  for (const it of mine) {
+    let r = rows.find((rr) => rr.lane === lane(it) && rr.lastEnd <= it.startMs);
+    if (!r) {
+      const first = !rows.some((rr) => rr.cat === it.category);
+      r = { cat: it.category, lane: lane(it), lastEnd: 0, el: row(first ? 'cat-start' : '') };
+      rows.push(r);
     }
-    for (const r of rows) grid.append(r.el);
+    r.lastEnd = it.endMs;
+    const bar = makeBar(it, x, width, `cat-${it.category} ${it.status}`, displayTitle(it));
+    bar.title = `${displayTitle(it)}${it.status === 'estimated' ? ' (estimated)' : ''}`;
+    bar.addEventListener('click', () => showDetails(it));
+    bar.addEventListener('keydown', (e) => { if (e.key === 'Enter') showDetails(it); });
+    r.el.append(bar);
+  }
+  for (const r of rows) grid.append(r.el);
+  if (!rows.length) {
+    const empty = document.createElement('p');
+    empty.className = 'timeline-empty';
+    empty.textContent = 'Nothing to show with these filters.';
+    grid.append(empty);
   }
 
   const past = document.createElement('div');
@@ -265,15 +289,15 @@ function catOrder(it) {
   return Object.keys(CAT_LABEL).indexOf(it.category);
 }
 
-function row() {
+function row(extra = '') {
   const r = document.createElement('div');
-  r.className = 'row';
+  r.className = `row ${extra}`.trim();
   return r;
 }
 
 function makeBar(it, x, width, cls, text) {
-  const left = Math.max(0, x(it.startMs));
-  const right = Math.min(width, x(it.endMs));
+  const left = Math.max(0, x(it.startMs)) + BAR_INSET;
+  const right = Math.min(width, x(it.endMs)) - BAR_INSET;
   const bar = document.createElement('div');
   bar.setAttribute('role', 'button');
   bar.tabIndex = 0;

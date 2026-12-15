@@ -5,8 +5,9 @@ One calendar for **Genshin Impact** and **Wuthering Waves**: character and weapo
 Live site (once Pages is on): https://kennyx2083.github.io/gacha-cal/
 
 - **Quick view:** Live now, Ending soon (≤ 3 days), Coming up (next 7 days)
-- **Timeline:** a scrollable bar chart from two weeks ago to two months out, with version bands and a "now" line
-- **Filters:** game, category, server, and a "Show estimated" toggle, all saved in your browser
+- **Timeline:** a scrollable bar chart from two weeks ago to two months out, with day gridlines, version bands, and a "now" line
+- **Genshin / WuWa tabs** for the timeline; the quick view shows both games
+- **Filters:** category, one server region for both games, and a "Show estimated" toggle, all saved in your browser
 - **Daily reset countdown** for each game (04:00 on your selected server)
 - **Add to calendar:** click any entry and download an `.ics` file for Google, Apple, or Outlook Calendar
 - **Confirmed vs estimated:** striped bars are projections or third-party dates. Solid bars come from official notices.
