@@ -1,0 +1,145 @@
+{
+ "retcode": 0,
+ "message": "OK",
+ "data": {
+  "timezone": -5,
+  "list": [
+   {
+    "type_id": 2,
+    "type_label": "Game",
+    "list": [
+     {
+      "ann_id": 22065,
+      "subtitle": "Daily Check-In Feature",
+      "title": "HoYoLAB Community \"Daily Check-In\" Feature",
+      "start_time": "2026-12-01 12:00:01",
+      "end_time": "2027-01-01 12:00:00"
+     }
+    ]
+   },
+   {
+    "type_id": 1,
+    "type_label": "Event",
+    "list": [
+     {
+      "ann_id": 22037,
+      "subtitle": "Event Wish \"Darkest Night Turns to Dawn\"",
+      "title": "Event Wish \"Darkest Night Turns to Dawn\" - Boosted Drop Rate for \"Frostcrown Revival\" Anastasya (Cryo)!",
+      "start_time": "2026-12-14 12:00:00",
+      "end_time": "2027-01-05 17:59:00",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 22038,
+      "subtitle": "Event Wish \"In the Pale Star's Service\"",
+      "title": "Event Wish \"In the Pale Star's Service\" - Boosted Drop Rate for \"Winter Palace's Attendant Shadow\" Danica (Electro)!",
+      "start_time": "2026-12-14 12:00:00",
+      "end_time": "2027-01-05 17:59:00",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 22043,
+      "subtitle": "Event Wish \"Epitome Invocation\"",
+      "title": "Event Wish \"Epitome Invocation\" - Boosted Drop Rate for Silverdawn (Bow) and Torrents of Spring (Claymore)!",
+      "start_time": "2026-12-14 12:00:00",
+      "end_time": "2027-01-05 17:59:00",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 22039,
+      "subtitle": "\"The World She Loves\"",
+      "title": "Complete the Archon Quest \"The World She Loves\" within the specified duration to obtain additional Primogems, Character Ascension Materials, and other rewards",
+      "start_time": "2026-12-14 12:00:00",
+      "end_time": "2027-01-26 14:59:59",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 22040,
+      "subtitle": "Palace Maid's Discipline",
+      "title": "\"Palace Maid's Discipline\" World Quest Overview",
+      "start_time": "2026-12-14 12:00:00",
+      "end_time": "2027-01-27 07:00:00",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 22041,
+      "subtitle": "Adventurer's Booster Bundles",
+      "title": "\"Adventurer's Booster Bundles\" - Round 54 Available for a Limited Time",
+      "start_time": "2026-12-14 12:00:00",
+      "end_time": "2026-12-30 23:59:59",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 22042,
+      "subtitle": "Bequeathed Bounty",
+      "title": "\"Bequeathed Bounty\" Event Details",
+      "start_time": "2026-12-14 12:00:00",
+      "end_time": "2027-01-25 03:59:59",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 20661,
+      "subtitle": "Genius Invokation TCG - The Forge Realm's Temper",
+      "title": "\"Genius Invokation TCG\" The Forge Realm's Temper: Game of Wits",
+      "start_time": "2026-12-14 12:00:00",
+      "end_time": "2027-01-27 07:00:00",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 21969,
+      "subtitle": "The Grand Defense: Defy the Unjust Judgment",
+      "title": "\"The Grand Defense: Defy the Unjust Judgment\" Event: Participate to Invite a 4-Star Character of Your Choice",
+      "start_time": "2026-11-02 12:00:00",
+      "end_time": "2026-12-16 07:00:00",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 21971,
+      "subtitle": "Where Kristall Roots Run Deep",
+      "title": "Where Kristall Roots Run Deep: Complete the Exploration Missions Within the Specified Duration to Obtain an Additional Reward of Primogems ×400",
+      "start_time": "2026-11-02 12:00:00",
+      "end_time": "2027-01-26 14:59:59",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 21968,
+      "subtitle": "Across the Frozen Wilds, Honing One's Edge",
+      "title": "\"Across the Frozen Wilds, Honing One's Edge\" Event: New Travelers Can Invite a 5-Star Character of Your Choice From the \"Wanderlust Invocation\" Standard Wish",
+      "start_time": "2026-11-02 12:00:00",
+      "end_time": "2027-07-14 07:00:00",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 21892,
+      "subtitle": "To Temper Thyself and Journey Far",
+      "title": "\"To Temper Thyself and Journey Far\": Rewards of Dedication",
+      "start_time": "2026-10-31 12:00:00",
+      "end_time": "2027-01-25 03:59:00",
+      "type_label": "Event",
+      "tag_label": "3"
+     },
+     {
+      "ann_id": 21812,
+      "subtitle": "\"The Hunt Begins!\"",
+      "title": "\"The Hunt Begins!\" Event: Progress Through the Archon Quest \"Everwinter Without Mercy\" and Invite \"Swift-Striding Hound\" Alyosha (Electro)",
+      "start_time": "2026-08-10 12:00:00",
+      "end_time": "2027-07-14 07:00:00",
+      "type_label": "Event",
+      "tag_label": "3"
+     }
+    ]
+   }
+  ]
+ }
+}

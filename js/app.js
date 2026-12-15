@@ -1,0 +1,303 @@
+import { buildItems, buildPatches, bucket } from './model.js';
+import {
+  DAY, formatDateTime, formatDay, humanDuration, startOfLocalDay, viewerTimeZone,
+} from './time.js';
+
+const GAMES = ['genshin', 'wuwa'];
+const GAME_LABEL = { genshin: 'Genshin', wuwa: 'WuWa' };
+const CAT_LABEL = {
+  'character-banner': 'Character banner',
+  'weapon-banner': 'Weapon banner',
+  event: 'Event',
+  endgame: 'Endgame',
+};
+const BASIS_LABEL = {
+  server_local: 'server time',
+  fixed_offset: 'fixed time (same moment on every server)',
+  after_maintenance: 'after maintenance (approximate)',
+};
+
+const DAY_PX = 30;
+const PAST_DAYS = 14;
+const FUTURE_DAYS = 63;
+const STORAGE_KEY = 'gacha-cal-settings';
+
+const state = {
+  data: {},
+  games: new Set(GAMES),
+  cats: new Set(Object.keys(CAT_LABEL)),
+  servers: {},
+};
+
+const $ = (sel) => document.querySelector(sel);
+
+async function main() {
+  $('#tz').textContent = viewerTimeZone();
+  const files = await Promise.all(
+    GAMES.map((g) => fetch(`data/${g}.json`, { cache: 'no-cache' }).then((r) => r.json())),
+  );
+  GAMES.forEach((g, i) => { state.data[g] = files[i]; });
+  loadSettings();
+  setupControls();
+  render();
+  scrollToToday();
+  // Refresh countdowns and the "now" line every minute.
+  setInterval(render, 60e3);
+}
+
+function loadSettings() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { /* ignore */ }
+  if (Array.isArray(saved.games)) state.games = new Set(saved.games);
+  if (Array.isArray(saved.cats)) state.cats = new Set(saved.cats);
+  for (const g of GAMES) {
+    const valid = state.data[g].servers.map((s) => s.id);
+    const wanted = saved.servers?.[g];
+    state.servers[g] = valid.includes(wanted) ? wanted : state.data[g].defaultServer;
+  }
+}
+
+function saveSettings() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    games: [...state.games], cats: [...state.cats], servers: state.servers,
+  }));
+}
+
+function setupControls() {
+  document.querySelectorAll('input[name="game"]').forEach((box) => {
+    box.checked = state.games.has(box.value);
+    box.addEventListener('change', () => toggle(state.games, box));
+  });
+  document.querySelectorAll('input[name="cat"]').forEach((box) => {
+    box.checked = state.cats.has(box.value);
+    box.addEventListener('change', () => toggle(state.cats, box));
+  });
+  for (const g of GAMES) {
+    const sel = $(`#server-${g}`);
+    for (const s of state.data[g].servers) {
+      sel.add(new Option(`${s.label} (UTC${s.utcOffset})`, s.id));
+    }
+    sel.value = state.servers[g];
+    sel.addEventListener('change', () => {
+      state.servers[g] = sel.value;
+      saveSettings();
+      render();
+    });
+  }
+  $('#jump-today').addEventListener('click', scrollToToday);
+}
+
+function toggle(set, box) {
+  if (box.checked) set.add(box.value); else set.delete(box.value);
+  saveSettings();
+  render();
+}
+
+function range(now) {
+  const from = startOfLocalDay(now) - PAST_DAYS * DAY;
+  return { from, to: from + (PAST_DAYS + FUTURE_DAYS) * DAY };
+}
+
+function visibleItems(now) {
+  const { from, to } = range(now);
+  return GAMES
+    .filter((g) => state.games.has(g))
+    .flatMap((g) => buildItems(state.data[g], state.servers[g], from, to))
+    .filter((it) => state.cats.has(it.category));
+}
+
+function render() {
+  const now = Date.now();
+  const items = visibleItems(now);
+  renderQuick(items, now);
+  renderTimeline(items, now);
+}
+
+// ---------- Quick view ----------
+
+function renderQuick(items, now) {
+  const { live, endingSoon, comingUp } = bucket(items, now);
+  $('#count-live').textContent = live.length ? `(${live.length})` : '';
+  fillList($('#list-live'), live, (i) => `ends in ${humanDuration(i.endMs - now)}`, 'Nothing live with these filters.');
+  fillList($('#list-ending'), endingSoon, (i) => `ends in ${humanDuration(i.endMs - now)}`, 'Nothing ending in the next 3 days.');
+  fillList($('#list-coming'), comingUp, (i) => `starts in ${humanDuration(i.startMs - now)}`, 'Nothing new in the next 7 days.');
+}
+
+function fillList(ul, items, when, emptyText) {
+  ul.replaceChildren();
+  if (!items.length) {
+    const li = document.createElement('li');
+    li.className = 'empty';
+    li.textContent = emptyText;
+    ul.append(li);
+    return;
+  }
+  for (const it of items) {
+    const li = document.createElement('li');
+    li.className = `card game-${it.game} cat-${it.category} ${it.status}`;
+    li.tabIndex = 0;
+    li.innerHTML = `
+      <div class="card-top"><span class="tag">${GAME_LABEL[it.game]}</span><span class="cat">${CAT_LABEL[it.category]}</span>${it.status === 'estimated' ? '<span class="est">est.</span>' : ''}</div>
+      <div class="card-title"></div>
+      <div class="card-when">${when(it)}</div>`;
+    li.querySelector('.card-title').textContent = displayTitle(it);
+    li.addEventListener('click', () => showDetails(it));
+    li.addEventListener('keydown', (e) => { if (e.key === 'Enter') showDetails(it); });
+    ul.append(li);
+  }
+}
+
+function displayTitle(it) {
+  const extra = (it.featured || []).filter((f) => f !== it.title);
+  return extra.length ? `${it.title} · ${extra.join(', ')}` : it.title;
+}
+
+// ---------- Timeline ----------
+
+function renderTimeline(items, now) {
+  const { from, to } = range(now);
+  const days = Math.round((to - from) / DAY);
+  const width = days * DAY_PX;
+  const x = (ms) => ((ms - from) / DAY) * DAY_PX;
+
+  const root = $('#timeline');
+  const scroll = root.scrollLeft;
+  root.replaceChildren();
+
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  grid.style.width = `${width}px`;
+
+  // Day header
+  const head = document.createElement('div');
+  head.className = 'days';
+  for (let i = 0; i < days; i++) {
+    const dayMs = from + i * DAY;
+    const d = new Date(dayMs);
+    const cell = document.createElement('div');
+    cell.className = 'day';
+    if (d.getDay() === 0 || d.getDay() === 6) cell.classList.add('weekend');
+    if (startOfLocalDay(now) === startOfLocalDay(dayMs)) cell.classList.add('today');
+    cell.style.left = `${i * DAY_PX}px`;
+    cell.style.width = `${DAY_PX}px`;
+    cell.innerHTML = d.getDate() === 1 || i === 0
+      ? `<b>${formatDay(dayMs).split(' ')[0]}</b>${d.getDate()}`
+      : `${d.getDate()}`;
+    head.append(cell);
+  }
+  grid.append(head);
+
+  for (const g of GAMES) {
+    if (!state.games.has(g)) continue;
+    const label = document.createElement('div');
+    label.className = `group-label game-${g}`;
+    label.textContent = state.data[g].name;
+    grid.append(label);
+
+    // Patch row
+    const patchRow = row();
+    for (const p of buildPatches(state.data[g])) {
+      if (p.endMs < from || p.startMs > to) continue;
+      const bar = makeBar(p, x, width, `game-${g} patch ${p.status}`, `Version ${p.version}`);
+      bar.removeAttribute('role');
+      bar.tabIndex = -1;
+      bar.title = `Version ${p.version}: ${formatDateTime(p.startMs)} – ${formatDateTime(p.endMs)}`;
+      patchRow.append(bar);
+    }
+    grid.append(patchRow);
+
+    const mine = items
+      .filter((i) => i.game === g)
+      .sort((a, b) => catOrder(a) - catOrder(b) || a.startMs - b.startMs);
+    // Pack items into rows greedily so non-overlapping items share a row.
+    const rows = [];
+    for (const it of mine) {
+      let r = rows.find((rr) => rr.cat === it.category && rr.lastEnd <= it.startMs);
+      if (!r) { r = { cat: it.category, lastEnd: 0, el: row() }; rows.push(r); }
+      r.lastEnd = it.endMs;
+      const bar = makeBar(it, x, width, `game-${g} cat-${it.category} ${it.status}`, displayTitle(it));
+      bar.addEventListener('click', () => showDetails(it));
+      bar.addEventListener('keydown', (e) => { if (e.key === 'Enter') showDetails(it); });
+      r.el.append(bar);
+    }
+    for (const r of rows) grid.append(r.el);
+  }
+
+  const nowLine = document.createElement('div');
+  nowLine.className = 'now-line';
+  nowLine.style.left = `${x(now)}px`;
+  grid.append(nowLine);
+
+  root.append(grid);
+  root.scrollLeft = scroll;
+}
+
+function catOrder(it) {
+  return Object.keys(CAT_LABEL).indexOf(it.category);
+}
+
+function row() {
+  const r = document.createElement('div');
+  r.className = 'row';
+  return r;
+}
+
+function makeBar(it, x, width, cls, text) {
+  const left = Math.max(0, x(it.startMs));
+  const right = Math.min(width, x(it.endMs));
+  const bar = document.createElement('div');
+  bar.setAttribute('role', 'button');
+  bar.tabIndex = 0;
+  bar.className = `bar ${cls}`;
+  bar.style.left = `${left}px`;
+  bar.style.width = `${Math.max(4, right - left)}px`;
+  const span = document.createElement('span');
+  span.textContent = text;
+  bar.append(span);
+  return bar;
+}
+
+function scrollToToday() {
+  const root = $('#timeline');
+  root.scrollLeft = Math.max(0, PAST_DAYS * DAY_PX - 3 * DAY_PX);
+}
+
+// ---------- Details dialog ----------
+
+function showDetails(it) {
+  const body = $('#details-body');
+  const server = state.data[it.game].servers.find((s) => s.id === state.servers[it.game]);
+  const now = Date.now();
+  let status;
+  if (it.endMs <= now) status = 'Ended';
+  else if (it.startMs <= now) status = `Live · ends in ${humanDuration(it.endMs - now)}`;
+  else status = `Starts in ${humanDuration(it.startMs - now)}`;
+
+  body.innerHTML = `
+    <p class="d-game game-${it.game}">${state.data[it.game].name}${it.version ? ` · Version ${it.version}` : ''}</p>
+    <h3 class="d-title"></h3>
+    <p class="d-featured"></p>
+    <p><span class="pill cat-${it.category}">${CAT_LABEL[it.category]}</span>
+       <span class="pill ${it.status}">${it.status === 'confirmed' ? 'Confirmed' : 'Estimated'}</span></p>
+    <p class="d-status">${status}</p>
+    <dl>
+      <dt>Starts</dt><dd>${formatDateTime(it.startMs)} <small>(${BASIS_LABEL[it.startBasis] || ''})</small></dd>
+      <dt>Ends</dt><dd>${formatDateTime(it.endMs)} <small>(${BASIS_LABEL[it.endBasis] || ''})</small></dd>
+      <dt>Server</dt><dd>${server.label} (UTC${server.utcOffset})</dd>
+    </dl>
+    <p class="d-notes"></p>
+    ${it.source ? `<p><a class="d-source" target="_blank" rel="noopener">Source</a></p>` : ''}`;
+  body.querySelector('.d-title').textContent = it.title;
+  body.querySelector('.d-featured').textContent = it.featured?.length ? `Featured: ${it.featured.join(', ')}` : '';
+  body.querySelector('.d-notes').textContent = it.notes || '';
+  if (it.source) body.querySelector('.d-source').href = it.source;
+  $('#details').showModal();
+}
+
+main().catch((err) => {
+  console.error(err);
+  document.querySelector('main').insertAdjacentHTML(
+    'afterbegin',
+    '<p class="error">Couldn\'t load calendar data. If you opened index.html directly, serve the folder instead (for example <code>python3 -m http.server</code>).</p>',
+  );
+});

@@ -1,0 +1,67 @@
+name: Check for new banners and events
+
+on:
+  schedule:
+    # Every day at 12:00 UTC. should_check.py decides whether to actually
+    # check: daily in the last 10 days of a patch, Mondays otherwise.
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Is it time to check?
+        id: gate
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            python scripts/should_check.py
+          fi
+
+      - name: Import Genshin notices
+        if: steps.gate.outputs.run == 'true'
+        run: python scripts/import_genshin.py --summary summary.md
+
+      - name: Check WuWa news
+        if: steps.gate.outputs.run == 'true'
+        run: python scripts/check_wuwa.py --summary summary.md
+
+      - name: Validate data
+        if: steps.gate.outputs.run == 'true'
+        run: python scripts/validate_data.py
+
+      - name: Build PR body
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          {
+            echo "Automated data check from $(date -u +%Y-%m-%d)."
+            echo
+            if [ -s summary.md ]; then cat summary.md; else echo "No summary (only formatting changed)."; fi
+            echo
+            echo "Review the dates, fix anything odd directly on this branch, then merge. Entries marked \`\"locked\": true\` are never changed by the importer."
+          } > pr-body.md
+          rm -f summary.md
+
+      # Opens (or updates) one PR on the auto/data-update branch. Does nothing
+      # if data/*.json didn't change. Never merges on its own.
+      - name: Open or update pull request
+        if: steps.gate.outputs.run == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/data-update
+          delete-branch: true
+          add-paths: data/*.json
+          commit-message: "Update calendar data from official sources"
+          title: "Data update: new banners/events"
+          body-path: pr-body.md

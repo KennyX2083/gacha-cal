@@ -1,0 +1,203 @@
+:root {
+  --bg: #0f1218;
+  --panel: #171b24;
+  --panel-2: #1e2330;
+  --line: #2a3040;
+  --text: #e6e9f0;
+  --muted: #8c93a6;
+  --genshin: #e2b65c;
+  --wuwa: #4fd1c5;
+  --character-banner: #e9779e;
+  --weapon-banner: #f0a14f;
+  --event: #6e9cff;
+  --endgame: #a97cf2;
+  --now: #ff5c5c;
+  --radius: 8px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: #9cc0ff; }
+
+.top {
+  padding: 20px 24px 8px;
+}
+.top h1 { margin: 0; font-size: 22px; letter-spacing: 0.2px; }
+.top .sub { margin: 4px 0 0; color: var(--muted); }
+
+/* ---------- Controls ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.group { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.group legend { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; padding: 0; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  cursor: pointer;
+  user-select: none;
+}
+.chip input { accent-color: var(--c, #888); margin: 0; }
+.chip:has(input:not(:checked)) { opacity: 0.5; }
+.chip.game-genshin { --c: var(--genshin); }
+.chip.game-wuwa { --c: var(--wuwa); }
+.chip.cat-character-banner { --c: var(--character-banner); }
+.chip.cat-weapon-banner { --c: var(--weapon-banner); }
+.chip.cat-event { --c: var(--event); }
+.chip.cat-endgame { --c: var(--endgame); }
+
+.select { display: inline-flex; gap: 6px; align-items: center; margin-right: 8px; }
+select {
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px;
+}
+
+main { padding: 16px 24px 8px; }
+
+/* ---------- Quick view ---------- */
+.quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 900px) { .quick { grid-template-columns: 1fr; } }
+
+.col { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; min-width: 0; }
+.col h2 { font-size: 15px; margin: 0 0 10px; }
+.col .hint, .count { color: var(--muted); font-weight: normal; font-size: 12px; }
+
+.cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto; }
+.card {
+  background: var(--panel-2);
+  border-radius: 6px;
+  padding: 7px 10px;
+  border-left: 4px solid var(--cat, #666);
+  cursor: pointer;
+}
+.card:hover, .card:focus { outline: 1px solid var(--line); }
+.card.estimated { border-left-style: dashed; }
+.card-top { display: flex; gap: 8px; font-size: 11px; color: var(--muted); }
+.card .tag { font-weight: 600; color: var(--g); }
+.card .est { color: #ffcf70; }
+.card-title { font-weight: 600; margin: 2px 0; overflow-wrap: anywhere; }
+.card-when { color: var(--muted); font-size: 12px; }
+.cards .empty { color: var(--muted); padding: 6px 2px; }
+
+.game-genshin { --g: var(--genshin); }
+.game-wuwa { --g: var(--wuwa); }
+.cat-character-banner { --cat: var(--character-banner); }
+.cat-weapon-banner { --cat: var(--weapon-banner); }
+.cat-event { --cat: var(--event); }
+.cat-endgame { --cat: var(--endgame); }
+
+/* ---------- Timeline ---------- */
+.timeline-wrap { margin-top: 20px; }
+.timeline-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.timeline-head h2 { font-size: 15px; margin: 0; }
+.legend { display: flex; gap: 12px; align-items: center; color: var(--muted); font-size: 12px; }
+.lg::before { content: ""; display: inline-block; width: 18px; height: 10px; margin-right: 5px; vertical-align: middle; border-radius: 3px; background: #7a83a0; }
+.lg.estimated::before { background: repeating-linear-gradient(135deg, #7a83a0 0 4px, transparent 4px 8px); outline: 1px dashed #7a83a0; }
+.legend button, .close {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 10px; cursor: pointer;
+}
+
+.timeline {
+  margin-top: 8px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.grid { position: relative; padding-bottom: 8px; }
+
+.days { position: sticky; top: 0; height: 34px; border-bottom: 1px solid var(--line); background: var(--panel); z-index: 2; }
+.day {
+  position: absolute; top: 0; height: 34px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding-bottom: 4px; font-size: 11px; color: var(--muted);
+  border-left: 1px solid rgba(255, 255, 255, 0.03);
+}
+.day b { font-size: 10px; color: var(--text); }
+.day.weekend { background: rgba(255, 255, 255, 0.025); }
+.day.today { color: var(--now); font-weight: 700; }
+
+.group-label {
+  position: sticky; left: 0; display: inline-block;
+  margin: 10px 0 2px; padding: 2px 10px;
+  font-weight: 700; color: var(--g);
+}
+.row { position: relative; height: 26px; margin: 3px 0; }
+
+.bar {
+  position: absolute; top: 0; height: 24px;
+  border: 0; border-radius: 5px;
+  padding: 0;
+  background: color-mix(in srgb, var(--cat) 75%, #000);
+  border-left: 3px solid var(--g);
+  color: #fff; font-size: 12px; box-sizing: border-box;
+  white-space: nowrap;
+  /* clip-path (not overflow) so the label can stay sticky while scrolling */
+  clip-path: inset(0 round 5px);
+  cursor: pointer;
+}
+.bar span { position: sticky; left: 6px; display: inline-block; line-height: 24px; padding: 0 8px 0 6px; }
+.bar:hover, .bar:focus-visible { filter: brightness(1.15); outline: none; }
+.bar.estimated {
+  background:
+    repeating-linear-gradient(135deg, rgba(0,0,0,0.28) 0 6px, transparent 6px 12px),
+    color-mix(in srgb, var(--cat) 55%, #000);
+  outline: 1px dashed color-mix(in srgb, var(--cat) 80%, #fff);
+  outline-offset: -1px;
+}
+.bar.patch {
+  background: color-mix(in srgb, var(--g) 18%, transparent);
+  border-left: 3px solid var(--g);
+  color: var(--g); font-weight: 600; cursor: default;
+}
+.bar.patch.estimated { outline: 1px dashed color-mix(in srgb, var(--g) 50%, transparent); }
+
+.now-line { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--now); z-index: 3; pointer-events: none; }
+
+/* ---------- Details dialog ---------- */
+dialog {
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--line); border-radius: 12px;
+  width: min(460px, 92vw); padding: 18px 20px;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.close { float: right; font-size: 18px; line-height: 1; padding: 2px 9px; }
+.d-game { margin: 0; color: var(--g); font-weight: 600; font-size: 12px; }
+.d-title { margin: 4px 0; font-size: 18px; }
+.d-featured { margin: 0 0 8px; color: var(--muted); }
+.d-featured:empty, .d-notes:empty { display: none; }
+.d-status { font-weight: 600; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: var(--panel-2); border: 1px solid var(--line); }
+.pill.cat-character-banner, .pill.cat-weapon-banner, .pill.cat-event, .pill.cat-endgame { border-color: var(--cat); color: var(--cat); }
+.pill.estimated { color: #ffcf70; border-color: #ffcf70; }
+.pill.confirmed { color: #7ee0a0; border-color: #7ee0a0; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+dd small { color: var(--muted); }
+.d-notes { color: var(--muted); font-size: 13px; }
+
+.error { background: #4a1d1d; padding: 10px; border-radius: 6px; }
+
+footer { padding: 8px 24px 28px; color: var(--muted); font-size: 12px; }
