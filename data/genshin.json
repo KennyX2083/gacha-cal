@@ -419,6 +419,19 @@
       "endBasis": "server_local",
       "status": "estimated",
       "source": "https://fandomwire.com/genshin-impact-all-events-for-version-7-3-confirmed/"
+    },
+    {
+      "id": "gi-ann-22044",
+      "annId": 22044,
+      "title": "A Study in Divergence",
+      "category": "event",
+      "version": "7.3",
+      "start": "2026-12-16T12:00",
+      "startBasis": "server_local",
+      "end": "2026-12-28T03:59",
+      "endBasis": "server_local",
+      "status": "confirmed",
+      "source": "https://www.hoyolab.com/official/2/notices"
     }
   ]
 }
