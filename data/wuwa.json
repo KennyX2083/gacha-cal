@@ -31,7 +31,7 @@
   ],
   "patchLengthDays": 42,
   "maintenanceHours": 7,
-  "lastSeenArticleId": 5930,
+  "lastSeenArticleId": 5964,
   "patches": [
     {
       "version": "3.8",
